@@ -99,7 +99,8 @@ pvalue_heatmap <- function(data,
 
   present_chrs <- sort(unique(bins$CHR))
   all_bins <- do.call(rbind, lapply(present_chrs, function(ch) {
-    max_bp <- if (ch <= length(chr_lengths)) chr_lengths[ch] else max(bins$bin[bins$CHR == ch])
+    max_bp <- max(bins$bin[bins$CHR == ch])
+    if (ch <= length(chr_lengths)) max_bp <- max(max_bp, chr_lengths[ch])
     bin_seq <- seq(0, max_bp, by = bin_size)
     data.frame(CHR = ch, bin = bin_seq)
   }))

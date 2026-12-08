@@ -53,3 +53,20 @@ test_that("snp_density rejects bad seqinfo and centromeres", {
   expect_error(snp_density(example_gwas, centromeres = data.frame(chr = 1)),
                "GRanges")
 })
+
+test_that("snp_density points keep rows of chromosomes lost to downsampling", {
+  set.seed(1)
+  df <- data.frame(CHR = c(rep(1L, 5000), rep(2L, 5000), 3L),
+                   BP = c(sample(1e8, 5000), sample(5e7, 5000), 1e7),
+                   P = runif(10001))
+  cen <- GenomicRanges::GRanges(c("chr1:50000000-51000000",
+                                  "chr2:20000000-21000000",
+                                  "chr3:5000000-6000000"))
+  set.seed(2)
+  plt <- snp_density(df, style = "points", color_by = "uniform",
+                     downsample_n = 100, centromeres = cen)
+  rects <- ggplot2::layer_data(plt, 1)
+  seg <- ggplot2::layer_data(plt, 3)
+  expect_false(anyNA(rects$ymin))
+  expect_equal((rects$ymin + rects$ymax) / 2, (seg$y + seg$yend) / 2)
+})

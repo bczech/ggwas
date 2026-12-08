@@ -55,6 +55,8 @@ genetic_correlation <- function(rg_matrix,
 
   if (is.data.frame(rg_matrix) && all(c("trait1", "trait2", "rg") %in% names(rg_matrix))) {
     df <- rg_matrix
+    df$trait1 <- as.character(df$trait1)
+    df$trait2 <- as.character(df$trait2)
     traits <- unique(c(df$trait1, df$trait2))
     mat <- matrix(NA, length(traits), length(traits),
                   dimnames = list(traits, traits))

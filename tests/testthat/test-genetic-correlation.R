@@ -52,4 +52,16 @@ test_that("genetic_correlation shows every unique pair once in the lower triangl
   expect_true(all(!is.na(diag_rows$rg)))
   expect_equal(sum(!is.na(plt_diag$data$rg)),
                choose(length(traits), 2) + length(traits))
+
+test_that("genetic_correlation reads factor trait columns by name", {
+  df <- data.frame(trait1 = factor(c("Zeta", "Zeta", "Alpha")),
+                   trait2 = factor(c("Alpha", "Mid", "Mid")),
+                   rg = c(0.1, 0.2, 0.3))
+  d <- genetic_correlation(df, cluster = FALSE)$data
+  rg_of <- function(a, b) {
+    x <- d$rg[(d$trait1 == a & d$trait2 == b) | (d$trait1 == b & d$trait2 == a)]
+    unique(x[!is.na(x)])
+  }
+  expect_equal(rg_of("Zeta", "Alpha"), 0.1)
+  expect_equal(rg_of("Zeta", "Mid"), 0.2)
 })
