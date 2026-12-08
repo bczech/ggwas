@@ -1268,18 +1268,18 @@ sessionInfo()
 #> [12] S4Vectors_0.50.3                        
 #> [13] BiocGenerics_0.58.1                     
 #> [14] generics_0.1.4                          
-#> [15] ggplot2_4.0.4                           
+#> [15] ggplot2_4.0.5                           
 #> [16] ggwas_0.99.13                           
 #> [17] BiocStyle_2.40.0                        
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] viridisLite_0.4.3           farver_2.1.2               
 #>  [3] blob_1.3.0                  Biostrings_2.80.2          
-#>  [5] S7_1.0.0                    bitops_1.1-0               
+#>  [5] S7_1.0.1                    bitops_1.1-0               
 #>  [7] fastmap_1.2.0               RCurl_1.98-1.20            
 #>  [9] GenomicAlignments_1.48.0    XML_3.99-0.25              
 #> [11] digest_0.6.39               lifecycle_1.0.5            
-#> [13] KEGGREST_1.52.2             RSQLite_3.53.3             
+#> [13] KEGGREST_1.52.2             RSQLite_3.54.1             
 #> [15] compiler_4.6.2              rlang_1.3.0                
 #> [17] sass_0.5.0                  tools_4.6.2                
 #> [19] yaml_2.3.12                 data.table_1.18.6.1        
@@ -1293,14 +1293,14 @@ sessionInfo()
 #> [35] cli_3.6.6                   rmarkdown_2.32             
 #> [37] crayon_1.5.3                ragg_1.5.2                 
 #> [39] otel_0.3.0                  httr_1.4.9                 
-#> [41] rjson_0.2.23                DBI_1.3.0                  
+#> [41] rjson_0.2.23                DBI_1.4.0                  
 #> [43] cachem_1.1.0                parallel_4.6.2             
 #> [45] BiocManager_1.30.27         XVector_0.52.0             
 #> [47] restfulr_0.0.17             matrixStats_1.5.0          
 #> [49] vctrs_0.7.3                 Matrix_1.7-6               
 #> [51] jsonlite_2.0.0              bookdown_0.48              
 #> [53] bit64_4.8.6                 ggrepel_0.9.8              
-#> [55] systemfonts_1.3.4           jquerylib_0.1.4            
+#> [55] systemfonts_1.3.5           jquerylib_0.1.4            
 #> [57] glue_1.8.1                  pkgdown_2.2.1              
 #> [59] codetools_0.2-20            gtable_0.3.6               
 #> [61] BiocIO_1.22.0               UCSC.utils_1.8.0           
@@ -1310,7 +1310,6 @@ sessionInfo()
 #> [69] Rsamtools_2.28.0            cigarillo_1.2.1            
 #> [71] memoise_2.0.1               bslib_0.12.0               
 #> [73] Rcpp_1.1.2                  gridExtra_2.3.1            
-#> [75] SparseArray_1.12.3          xfun_0.62                  
-#> [77] pkgconfig_2.0.3             fs_2.1.0                   
-#> [79] MatrixGenerics_1.24.0
+#> [75] SparseArray_1.12.3          xfun_0.63                  
+#> [77] fs_2.1.0                    MatrixGenerics_1.24.0
 ```
