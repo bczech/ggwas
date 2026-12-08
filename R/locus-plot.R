@@ -79,7 +79,7 @@ locus_plot <- function(data,
   region$LOG10P <- .neglog10p(region)
 
   if (!is.null(ld) && "SNP" %in% names(region)) {
-    region$LD <- ld[region$SNP]
+    region$LD <- unname(ld[as.character(region$SNP)])
     region$LD[is.na(region$LD)] <- 0
     region$LD_BIN <- cut(region$LD, breaks = ld_breaks, include.lowest = TRUE,
                          labels = c("0-0.2", "0.2-0.4", "0.4-0.6",

@@ -158,12 +158,12 @@ snp_density <- function(data,
 
 .snp_density_points <- function(data, chr_info, color_by, pal_option,
                                 point_size, point_alpha, downsample_n, title) {
+  present_chrs <- sort(unique(data$CHR))
+  chr_levels <- rev(int_to_chr(present_chrs))
+
   if (!is.null(downsample_n) && nrow(data) > downsample_n) {
     data <- data[sample(nrow(data), downsample_n), , drop = FALSE]
   }
-
-  present_chrs <- sort(unique(data$CHR))
-  chr_levels <- rev(int_to_chr(present_chrs))
 
   chr_outlines <- data.frame(
     chr = chr_info$chr,

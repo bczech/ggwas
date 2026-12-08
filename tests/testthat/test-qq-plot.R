@@ -34,3 +34,16 @@ test_that("qq_plot downsampling works as expected", {
   plt <- qq_plot(example_gwas, downsample = TRUE, downsample_n = 100)
   expect_s3_class(plt, "ggplot")
 })
+
+test_that("grouped qq_plot uses the p column", {
+  set.seed(1)
+  df <- data.frame(pval = c(runif(100), runif(100)^3),
+                   trait = rep(c("A", "B"), each = 100))
+  plt <- qq_plot(df, p = "pval", group = "trait")
+  expect_equal(max(plt$data$observed[plt$data$group == "B"]),
+               max(-log10(df$pval[df$trait == "B"])))
+  df$P <- runif(200)
+  plt <- qq_plot(df, p = "pval", group = "trait")
+  expect_equal(max(plt$data$observed[plt$data$group == "B"]),
+               max(-log10(df$pval[df$trait == "B"])))
+})

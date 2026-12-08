@@ -44,3 +44,10 @@ test_that("finemapping_plot centres on a lead SNP", {
   expect_error(finemapping_plot(df), "region")
   expect_error(finemapping_plot(df, lead_snp = "nope"), "not found")
 })
+
+test_that("finemapping_plot colors every credible set", {
+  d <- data.frame(CHR = 1L, BP = (1:7) * 1e5, P = 10^-(1:7),
+                  SNP = paste0("s", 1:7), PIP = 0.9, credible_set = 1:7)
+  plt <- finemapping_plot(d, region = "chr1:1-800000")
+  expect_false(anyNA(ggplot2::layer_data(plt, 1)$colour))
+})

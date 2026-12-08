@@ -18,7 +18,8 @@
 #' @param flank Flank size in bp.
 #' @param pip_min_size Minimum point size (for PIP ≈ 0).
 #' @param pip_max_size Maximum point size (for PIP ≈ 1).
-#' @param set_colors Colors for credible sets.
+#' @param set_colors Colors for credible sets, interpolated when there are
+#'   more sets than colors.
 #' @param nonsig_color Color for variants not in any credible set.
 #' @param show_pip_legend Show the PIP size legend.
 #' @param label_pip_above Label variants with PIP above this value.
@@ -86,6 +87,9 @@ finemapping_plot <- function(data,
                                 region$cs[!is.na(region$cs)]))), "None"))
     cs_levels <- levels(region$cs_label)
     n_sets <- sum(cs_levels != "None")
+    if (n_sets > length(set_colors)) {
+      set_colors <- grDevices::colorRampPalette(set_colors)(n_sets)
+    }
     all_colors <- c(stats::setNames(set_colors[seq_len(n_sets)],
                                     cs_levels[cs_levels != "None"]),
                     None = nonsig_color)

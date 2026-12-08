@@ -1,3 +1,30 @@
+# ggwas 0.99.14
+
+* `genetic_correlation()` shows each pair of traits once in the lower
+  triangle and keeps every diagonal cell. Before, the mask cut along the
+  wrong diagonal, so some pairs were drawn twice and others not at all (#10,
+  thanks to Chen-Yang Su).
+* `genetic_correlation()` reads factor `trait1`/`trait2` columns by name, and
+  `locus_plot()` matches `ld` to factor SNP IDs by name. Before, both used
+  the factor codes and put values on the wrong cells or points.
+* `highlight_regions()` draws regions at their real positions on the
+  Manhattan plot, also with `chr_labels = "odd"`.
+* `pvalue_heatmap()` keeps bins past the hg38 chromosome ends, so hits there
+  (e.g. hg19 or non-human data) are no longer dropped.
+* `snp_density(style = "points")` keeps the rows of chromosomes removed by
+  `downsample_n`, so centromeres and outlines stay on their chromosomes.
+* `qq_plot()` with `group` uses the `p` column instead of `P`.
+* `finemapping_plot()` colors all credible sets when there are more sets
+  than `set_colors`.
+* `miami_plot()` uses one set of chromosome offsets and x limits for both
+  panels, so a variant sits at the same x in each. `bottom_highlight` and
+  `bottom_label` are now drawn.
+* `circular_manhattan()` with several datasets uses the same chromosome
+  angles in every ring.
+* `locus_plot()` spans the whole region on the x axis, so the gene track and
+  the `coloc_plot()` panels line up. `coloc_plot()` now rings
+  `highlight_snps` in both panels.
+
 # ggwas 0.99.13
 
 * P-values below the double range (about 1e-323), which R stores as 0, keep

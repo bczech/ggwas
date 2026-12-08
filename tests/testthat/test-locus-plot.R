@@ -50,6 +50,15 @@ test_that("locus_plot adds a gene track from GRanges", {
   )
 })
 
+test_that("locus_plot matches LD to factor SNP IDs by name", {
+  df <- data.frame(CHR = 1L, BP = c(1e5, 2e5, 3e5),
+                   SNP = factor(c("rsC", "rsA", "rsB")),
+                   P = c(1e-3, 1e-8, 1e-5))
+  ld <- c(rsC = 0.1, rsA = 1, rsB = 0.5)
+  plt <- locus_plot(df, region = "chr1:1-400000", ld = ld)
+  expect_equal(plt$data$LD, unname(ld[as.character(plt$data$SNP)]))
+})
+
 test_that("locus_plot spans the region, as the gene track does", {
   d <- data.frame(CHR = 1L, BP = c(1.45e6, 1.5e6, 1.9e6), P = c(0.1, 1e-9, 0.1),
                   SNP = c("t1", "rsX", "t3"))

@@ -24,3 +24,11 @@ test_that("pvalue_heatmap works with chromosome subset", {
   plt <- pvalue_heatmap(example_gwas, bin_size = 1e7, chromosomes = 1:5)
   expect_s3_class(plt, "ggplot")
 })
+
+test_that("pvalue_heatmap keeps bins past the hg38 chromosome ends", {
+  df <- data.frame(CHR = c(1L, 1L, 21L, 21L),
+                   BP = c(1e6, 249.1e6, 1e6, 47.5e6),
+                   P = c(0.5, 1e-12, 0.5, 1e-20))
+  d <- pvalue_heatmap(df, bin_size = 1e6)$data
+  expect_equal(as.vector(tapply(d$fill_val, d$CHR, max)), c(12, 20))
+})

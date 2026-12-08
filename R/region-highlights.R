@@ -105,32 +105,9 @@ highlight_regions <- function(plt,
 #' Convert chr + bp to cumulative x position from a Manhattan plot
 #' @noRd
 .chr_bp_to_cum <- function(chr, bp, plt) {
-  build <- ggplot2::ggplot_build(plt)
-  x_breaks <- build$layout$panel_params[[1]]$x$breaks
-  x_labels <- build$layout$panel_params[[1]]$x$get_labels()
-
-  if (is.null(x_labels) || is.null(x_breaks)) return(NA_real_)
-
-  chr_label <- int_to_chr(chr)
-  chr_idx <- which(x_labels == chr_label)
-  if (length(chr_idx) == 0) return(NA_real_)
-
-  chr_center <- x_breaks[chr_idx]
-
-  data_layer <- build$data[[1]]
-  chr_points_x <- data_layer$x[abs(data_layer$x - chr_center) <
-                                  (diff(range(data_layer$x, na.rm = TRUE)) /
-                                   length(x_breaks))]
-  chr_points_x <- chr_points_x[!is.na(chr_points_x)]
-
-  if (length(chr_points_x) == 0) return(chr_center)
-
-  chr_min_x <- min(chr_points_x)
-  chr_max_x <- max(chr_points_x)
-  chr_width <- chr_max_x - chr_min_x
-
-  if (is.na(chr_width) || chr_width == 0) return(chr_center)
-
-  frac <- bp / (diff(range(data_layer$x)) / length(x_breaks) * 2)
-  chr_min_x + frac * chr_width
+  d <- plt$data
+  if (!all(c("CHR", "BP", "BP_CUM") %in% names(d))) return(NA_real_)
+  i <- which(d$CHR == chr)[1]
+  if (is.na(i)) return(NA_real_)
+  bp + d$BP_CUM[i] - d$BP[i]
 }

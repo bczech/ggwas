@@ -66,7 +66,7 @@ qq_plot <- function(data,
   }
 
   if (!is.null(group) && is.data.frame(data)) {
-    return(.qq_grouped(data, group = group, ci = ci, ci_fill = ci_fill,
+    return(.qq_grouped(data, logp = logp, group = group, ci = ci, ci_fill = ci_fill,
                        ci_alpha = ci_alpha, show_lambda = show_lambda,
                        point_size = point_size, alpha = alpha,
                        line_color = line_color, title = title))
@@ -149,6 +149,7 @@ qq_plot <- function(data,
 #' Grouped QQ plot
 #' @noRd
 .qq_grouped <- function(data,
+                        logp,
                         group,
                         ci,
                         ci_fill,
@@ -160,12 +161,12 @@ qq_plot <- function(data,
                         title) {
   groups <- unique(data[[group]])
   qq_list <- lapply(groups, function(g) {
-    logp <- .neglog10p(data)[data[[group]] == g]
-    logp <- sort(logp[is.finite(logp) & logp >= 0], decreasing = TRUE)
-    n <- length(logp)
+    lp <- logp[data[[group]] == g]
+    lp <- sort(lp[is.finite(lp) & lp >= 0], decreasing = TRUE)
+    n <- length(lp)
     data.frame(
       expected = -log10(stats::ppoints(n)),
-      observed = logp,
+      observed = lp,
       group = g
     )
   })
