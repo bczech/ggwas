@@ -17,3 +17,25 @@ test_that("effect_compare_plot works without SE columns", {
   d2 <- data.frame(SNP = paste0("rs", 1:5), BETA = rnorm(5), P = runif(5))
   expect_s3_class(effect_compare_plot(d1, d2, show_ci = TRUE), "ggplot")
 })
+
+test_that("effect_compare_plot aligns swapped alleles and drops mismatches", {
+  d1 <- data.frame(SNP = c("rs1", "rs2", "rs3"), BETA = c(0.2, 0.3, 0.4),
+                   P = 1e-9, A1 = c("A", "C", "G"), A2 = c("G", "T", "T"))
+  d2 <- data.frame(SNP = c("rs1", "rs2", "rs3"), BETA = c(0.2, -0.3, 0.4),
+                   P = 1e-9, A1 = c("A", "T", "C"), A2 = c("G", "C", "A"))
+  expect_message(plt <- effect_compare_plot(d1, d2), "alleles differ")
+  d <- plt$data
+  expect_equal(d$SNP, c("rs1", "rs2"))
+  expect_equal(d$b2, c(0.2, 0.3))
+  expect_true(all(d$class == "concordant"))
+})
+
+test_that("effect_compare_plot keeps one row per duplicated SNP", {
+  d1 <- data.frame(SNP = c("rs1", "rs1", "rs2"), BETA = c(0.5, -0.1, 0.2),
+                   P = c(1e-9, 0.5, 1e-3))
+  d2 <- data.frame(SNP = c("rs1", "rs2"), BETA = c(0.4, 0.2), P = c(1e-8, 1e-3))
+  expect_message(plt <- effect_compare_plot(d1, d2), "duplicated")
+  d <- plt$data
+  expect_equal(nrow(d), 2)
+  expect_equal(d$b1[d$SNP == "rs1"], 0.5)
+})

@@ -224,6 +224,8 @@ validate_gwas_data <- function(x) {
 
 #' @export
 print.gwas_data <- function(x, ...) {
+  # a column subset (e.g. x[, c("SNP", "BP")]) keeps the class but not P/CHR
+  if (!all(c("CHR", "P") %in% names(x))) return(NextMethod())
   n <- nrow(x)
   n_chr <- length(unique(x$CHR))
   cat(sprintf(
@@ -239,6 +241,7 @@ print.gwas_data <- function(x, ...) {
 
 #' @export
 summary.gwas_data <- function(object, ...) {
+  if (!all(c("CHR", "P") %in% names(object))) return(NextMethod())
   out <- list(
     n = nrow(object),
     chromosomes = sort(unique(object$CHR)),

@@ -7,9 +7,14 @@
 #' agree in sign among variants significant in either study.
 #'
 #' @param gwas1,gwas2 `gwas_data` objects or data.frames. Variants are matched
-#'   on the SNP column.
-#' @param snp,beta,se,p Column name overrides applied to both inputs when they
-#'   are plain data.frames.
+#'   on the SNP column; a SNP listed more than once keeps its most significant
+#'   row. When both inputs have the effect and the other allele, the effects
+#'   of the second study are aligned to the alleles of the first (the sign is
+#'   flipped for swapped alleles) and variants whose alleles do not match are
+#'   dropped.
+#' @param snp,beta,se,p,a1,a2 Column name overrides (SNP, effect size,
+#'   standard error, p-value, effect allele, other allele) applied to both
+#'   inputs when they are plain data.frames.
 #' @param labels Length-2 character vector of axis labels.
 #' @param p_threshold Significance threshold used to classify variants.
 #' @param show_ci If TRUE, draw confidence-interval crosses for the
@@ -30,6 +35,7 @@
 #'                     p_threshold = 1e-3)
 effect_compare_plot <- function(gwas1, gwas2,
                                 snp = NULL, beta = NULL, se = NULL, p = NULL,
+                                a1 = NULL, a2 = NULL,
                                 labels = c("Study 1", "Study 2"),
                                 p_threshold = 5e-8,
                                 show_ci = TRUE,
@@ -41,7 +47,7 @@ effect_compare_plot <- function(gwas1, gwas2,
                                 point_size = 1.8,
                                 title = NULL) {
 
-  prep <- function(g) {
+  prep <- function(g, study) {
     g <- as.data.frame(g)
     scol <- if (!is.null(snp)) snp else .na_null(.match_col(names(g), .snp_patterns))
     bcol <- if (!is.null(beta)) beta else .na_null(.match_col(names(g), .beta_patterns))
@@ -50,20 +56,35 @@ effect_compare_plot <- function(gwas1, gwas2,
     }
     secol <- if (!is.null(se)) se else .na_null(.match_col(names(g), .se_patterns))
     pcol <- if (!is.null(p)) p else .na_null(.match_col(names(g), .p_patterns))
-    data.frame(
+    a1col <- if (!is.null(a1)) a1 else .na_null(.match_col(names(g), .a1_patterns))
+    a2col <- if (!is.null(a2)) a2 else .na_null(.match_col(names(g), .a2_patterns))
+    allele <- function(col) {
+      if (is.null(col)) NA_character_ else toupper(as.character(g[[col]]))
+    }
+    d <- data.frame(
       SNP = as.character(g[[scol]]),
       b = g[[bcol]],
       se = if (!is.null(secol)) g[[secol]] else NA_real_,
       p = if (!is.null(pcol)) g[[pcol]] else NA_real_,
+      ea = allele(a1col),
+      oa = allele(a2col),
       stringsAsFactors = FALSE
     )
+    dup <- duplicated(d$SNP[order(d$p, na.last = TRUE)])
+    if (any(dup)) {
+      cli_inform("{study}: {sum(dup)} duplicated SNP ID{?s}; kept the most significant row.")
+      d <- d[order(d$p, na.last = TRUE), , drop = FALSE][!dup, , drop = FALSE]
+    }
+    d
   }
 
-  d1 <- prep(gwas1)
-  d2 <- prep(gwas2)
+  d1 <- prep(gwas1, labels[1])
+  d2 <- prep(gwas2, labels[2])
   m <- merge(d1, d2, by = "SNP", suffixes = c("1", "2"))
   m <- m[!is.na(m$b1) & !is.na(m$b2), , drop = FALSE]
   if (nrow(m) == 0) cli_abort("No shared variants matched on {.field SNP}.")
+  m <- .harmonise_effects(m)
+  if (nrow(m) == 0) cli_abort("No shared variants with matching alleles.")
 
   sig <- (!is.na(m$p1) & m$p1 < p_threshold) |
          (!is.na(m$p2) & m$p2 < p_threshold)
@@ -119,4 +140,22 @@ effect_compare_plot <- function(gwas1, gwas2,
   }
 
   plt
+}
+
+#' Align the effects of study 2 to the alleles of study 1
+#'
+#' Flips the sign of `b2` where the alleles are swapped and drops variants
+#' whose alleles do not match. Rows without alleles are kept as given.
+#' @noRd
+.harmonise_effects <- function(m) {
+  known <- !is.na(m$ea1) & !is.na(m$oa1) & !is.na(m$ea2) & !is.na(m$oa2)
+  if (!any(known)) return(m)
+  same <- known & m$ea1 == m$ea2 & m$oa1 == m$oa2
+  swap <- known & !same & m$ea1 == m$oa2 & m$oa1 == m$ea2
+  m$b2[swap] <- -m$b2[swap]
+  bad <- known & !same & !swap
+  if (any(bad)) {
+    cli_inform("Dropped {sum(bad)} variant{?s} whose alleles differ between the studies.")
+  }
+  m[!bad, , drop = FALSE]
 }

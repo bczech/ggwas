@@ -9,7 +9,7 @@ test_that("top_hits clumps and returns lead SNPs", {
   expect_s3_class(result, "gwas_hits")
   # rs1 and rs2 are 1 Mb apart, so they stay separate loci
   expect_equal(result$SNP, c("rs1", "rs2"))
-  expect_true("cytoband" %in% names(result))
+  expect_false("cytoband" %in% names(result))
 })
 
 test_that("top_hits adds the nearest gene from GRanges", {
@@ -28,4 +28,15 @@ test_that("print.gwas_hits prints a table", {
   df <- data.frame(CHR = 1, BP = 1e6, P = 1e-9, SNP = "rs1")
   result <- top_hits(df, p_threshold = 1e-5)
   expect_output(print(result), "Top 1 GWAS Hits")
+})
+
+test_that("top_hits takes cytobands from the supplied bands", {
+  df <- data.frame(CHR = c(1L, 2L), BP = c(2e6, 5e6), P = c(1e-9, 1e-8),
+                   SNP = c("rs1", "rs2"))
+  bands <- GenomicRanges::GRanges(c("chr1:1-2300000", "chr1:2300001-5300000"),
+                                  name = c("p36.33", "p36.32"))
+  result <- top_hits(df, p_threshold = 1e-5, cytobands = bands)
+  expect_equal(result$cytoband, c("1p36.33", NA))
+  expect_error(top_hits(df, cytobands = GenomicRanges::GRanges("chr1:1-10")),
+               "name")
 })

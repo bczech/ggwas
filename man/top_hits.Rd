@@ -10,7 +10,8 @@ top_hits(
   clump_window = 1e+06,
   genes = NULL,
   max_gene_distance = 5e+05,
-  n = 20
+  n = 20,
+  cytobands = NULL
 )
 }
 \arguments{
@@ -28,10 +29,15 @@ significant SNP within each window is retained.}
 \item{max_gene_distance}{Maximum distance (bp) to the nearest gene.}
 
 \item{n}{Maximum number of hits to return.}
+
+\item{cytobands}{Optional cytogenetic bands as a \link[GenomicRanges:GRanges]{GenomicRanges::GRanges}
+with the band name in a \code{name} column (e.g. \code{p36.33}, as in the UCSC
+\code{cytoBand} table). If provided, the band of each hit is added.}
 }
 \value{
 A data.frame with columns: SNP, CHR, BP, P, BETA, SE,
-nearest_gene (if genes provided), gene_distance, cytoband.
+cytoband (if cytobands provided), nearest_gene and gene_distance (if
+genes provided).
 }
 \description{
 Identifies independent significant loci using window-based clumping,
@@ -41,4 +47,9 @@ table.
 \examples{
 data(example_gwas)
 top_hits(example_gwas, p_threshold = 0.001, n = 10)
+
+# Bands from a cytoband table (here two made-up bands on chr1)
+bands <- GenomicRanges::GRanges(c("chr1:1-125000000", "chr1:125000001-248956422"),
+                                name = c("p1", "q1"))
+top_hits(example_gwas, p_threshold = 0.001, n = 10, cytobands = bands)
 }
