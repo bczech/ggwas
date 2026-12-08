@@ -1,3 +1,19 @@
+# ggwas 0.99.15
+
+* `top_hits()` takes cytobands from a new `cytobands` argument (a `GRanges`
+  of bands, e.g. the UCSC `cytoBand` table). The `cytoband` column was a
+  guess from the position and named bands that do not exist, so it is now
+  added only when bands are given.
+* `effect_compare_plot()` aligns the effects of the second study to the
+  alleles of the first, flipping the sign for swapped alleles and dropping
+  variants whose alleles differ. A SNP listed more than once keeps its most
+  significant row instead of multiplying the matches. New `a1` and `a2`
+  arguments name the allele columns.
+* `pvalue_heatmap()` leaves bins without variants empty and draws them in
+  `na_color`. Before, they were filled with 0 and looked like p = 1.
+* `print()` and `summary()` of a column subset of a `gwas_data` object
+  without `CHR` or `P` fall back to the data.frame methods instead of failing.
+
 # ggwas 0.99.14
 
 * `genetic_correlation()` shows each pair of traits once in the lower

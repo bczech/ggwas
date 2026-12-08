@@ -480,8 +480,9 @@ manhattan_genes(
 ## Top hits table
 
 `top_hits()` extracts independent lead SNPs using window-based clumping
-(1 Mb by default), annotates each with an estimated cytoband, and optionally
-maps to the nearest gene. The result is a plain data.frame ready for export
+(1 Mb by default) and optionally maps each to the nearest gene and to its
+cytoband (`cytobands`, a `GRanges` of bands such as the UCSC `cytoBand`
+table). The result is a plain data.frame ready for export
 to a manuscript table:
 
 ```{r top-hits}

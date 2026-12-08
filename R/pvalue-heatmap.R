@@ -105,8 +105,8 @@ pvalue_heatmap <- function(data,
     data.frame(CHR = ch, bin = bin_seq)
   }))
 
+  # bins without variants stay NA and are drawn in na_color
   bins <- merge(all_bins, bins, by = c("CHR", "bin"), all.x = TRUE)
-  bins$fill_val[is.na(bins$fill_val)] <- 0
 
   bins$bin_mb <- bins$bin / 1e6
   bins$CHR_label <- factor(int_to_chr(bins$CHR),

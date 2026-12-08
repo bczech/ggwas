@@ -99,3 +99,11 @@ test_that("summary of gwas_data reports counts and effect sizes", {
   expect_equal(s$beta[["median"]], 0.2)
   expect_output(print(s), "Effect sizes")
 })
+
+test_that("print and summary of a column subset fall back to data.frame", {
+  x <- as_gwas_data(data.frame(CHR = 1, BP = 1:3, P = c(0.1, 0.2, 0.3),
+                               SNP = paste0("rs", 1:3)))
+  sub <- x[, c("SNP", "BP")]
+  expect_output(print(sub), "rs1")
+  expect_no_error(summary(sub))
+})

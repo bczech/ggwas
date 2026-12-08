@@ -30,5 +30,12 @@ test_that("pvalue_heatmap keeps bins past the hg38 chromosome ends", {
                    BP = c(1e6, 249.1e6, 1e6, 47.5e6),
                    P = c(0.5, 1e-12, 0.5, 1e-20))
   d <- pvalue_heatmap(df, bin_size = 1e6)$data
-  expect_equal(as.vector(tapply(d$fill_val, d$CHR, max)), c(12, 20))
+  expect_equal(as.vector(tapply(d$fill_val, d$CHR, max, na.rm = TRUE)), c(12, 20))
+})
+
+test_that("pvalue_heatmap leaves bins without variants empty", {
+  df <- data.frame(CHR = 21L, BP = c(1e6, 30e6), P = c(0.5, 1e-6))
+  d <- pvalue_heatmap(df, bin_size = 1e6)$data
+  expect_true(is.na(d$fill_val[d$bin_mb == 10]))
+  expect_equal(d$fill_val[d$bin_mb == 1], -log10(0.5))
 })
