@@ -20,3 +20,15 @@ test_that("coloc_plot accepts titles and a lead SNP", {
                   "patchwork")
   expect_error(coloc_plot(example_gwas, example_gwas), "region")
 })
+
+test_that("coloc_plot aligns panels and rings highlight_snps", {
+  d1 <- data.frame(CHR = 1L, BP = c(1.45e6, 1.5e6, 1.9e6), P = c(0.1, 1e-9, 0.1),
+                   SNP = c("t1", "rsX", "t3"))
+  d2 <- data.frame(CHR = 1L, BP = c(1.1e6, 1.5e6, 1.6e6), P = c(0.1, 1e-6, 0.1),
+                   SNP = c("u1", "rsX", "u3"))
+  cp <- coloc_plot(d1, d2, region = "chr1:1000000-2000000", highlight_snps = "rsX")
+  x_range <- function(p) ggplot2::ggplot_build(p)$layout$panel_params[[1]]$x.range
+  expect_equal(x_range(cp[[1]]), x_range(cp[[2]]))
+  expect_length(cp[[1]]$layers, 2)
+  expect_length(cp[[2]]$layers, 2)
+})

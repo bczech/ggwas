@@ -32,3 +32,14 @@ test_that("circular_manhattan highlight and label works as expected", {
     label_top_n = 2)
   expect_s3_class(plt, "ggplot")
 })
+
+test_that("circular_manhattan rings share chromosome angles", {
+  a <- data.frame(CHR = c(1L, 1L, 2L, 3L), BP = c(1e6, 200e6, 10e6, 100e6),
+                  P = c(0.5, 0.5, 1e-9, 0.5), SNP = c("a", "b", "rsX", "c"))
+  b <- data.frame(CHR = c(1L, 1L, 2L, 3L), BP = c(1e6, 100e6, 10e6, 200e6),
+                  P = c(0.5, 0.5, 1e-9, 0.5), SNP = c("a", "b", "rsX", "c"))
+  d <- circular_manhattan(list(T1 = a, T2 = b))$data
+  angle <- d$angle[d$SNP == "rsX"]
+  expect_length(angle, 2)
+  expect_equal(angle[1], angle[2])
+})

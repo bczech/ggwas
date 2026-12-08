@@ -16,6 +16,14 @@
 * `qq_plot()` with `group` uses the `p` column instead of `P`.
 * `finemapping_plot()` colors all credible sets when there are more sets
   than `set_colors`.
+* `miami_plot()` uses one set of chromosome offsets and x limits for both
+  panels, so a variant sits at the same x in each. `bottom_highlight` and
+  `bottom_label` are now drawn.
+* `circular_manhattan()` with several datasets uses the same chromosome
+  angles in every ring.
+* `locus_plot()` spans the whole region on the x axis, so the gene track and
+  the `coloc_plot()` panels line up. `coloc_plot()` now rings
+  `highlight_snps` in both panels.
 
 # ggwas 0.99.13
 

@@ -184,13 +184,18 @@ circular_manhattan <- function(data,
 }
 
 #' Compute circular coordinates for variants
+#'
+#' `chr_max` (named by chromosome number) sets the chromosome lengths, so
+#' several rings can share one set of angles.
 #' @noRd
 .compute_circular_coords <- function(data,
                                      inner_radius,
                                      max_logp,
-                                     chr_gap_fraction) {
-  chrs <- sort(unique(data$CHR))
-  chr_lengths <- vapply(chrs, function(ch) max(data$BP[data$CHR == ch]), numeric(1))
+                                     chr_gap_fraction,
+                                     chr_max = NULL) {
+  if (is.null(chr_max)) chr_max <- tapply(data$BP, data$CHR, max)
+  chrs <- sort(as.integer(names(chr_max)))
+  chr_lengths <- as.numeric(chr_max[as.character(chrs)])
   total_length <- sum(chr_lengths)
   total_gap <- chr_gap_fraction * 2 * pi * length(chrs)
   available_angle <- 2 * pi - total_gap
@@ -258,14 +263,22 @@ circular_manhattan <- function(data,
     ring_colors <- rep_len(colors, n_rings)
   }
 
-  all_plot_data <- list()
-
   for (r in seq_len(n_rings)) {
     d <- datasets[[r]]
     if (!inherits(d, "gwas_data")) {
       d <- as_gwas_data(d, chr = chr, bp = bp, snp = snp, p = p)
     }
-    d <- d[.drawable_p(d), , drop = FALSE]
+    datasets[[r]] <- d[.drawable_p(d), , drop = FALSE]
+  }
+
+  # one set of chromosome angles, so a variant sits at the same angle in all rings
+  chr_max <- tapply(unlist(lapply(datasets, function(d) d$BP)),
+                    unlist(lapply(datasets, function(d) d$CHR)), max)
+
+  all_plot_data <- list()
+
+  for (r in seq_len(n_rings)) {
+    d <- datasets[[r]]
     if (downsample && nrow(d) > downsample_n) {
       d <- smart_downsample(d, target_n = downsample_n)
     }
@@ -275,7 +288,8 @@ circular_manhattan <- function(data,
     ring_inner <- inner_radius + (r - 1) * ring_width + ring_gap
     ring_outer <- inner_radius + r * ring_width - ring_gap
 
-    circ <- .compute_circular_coords(d, 0, max_logp, chr_gap_fraction)
+    circ <- .compute_circular_coords(d, 0, max_logp, chr_gap_fraction,
+                                     chr_max = chr_max)
     d <- circ$data
 
     d$radius <- ring_inner + (ring_outer - ring_inner) * (d$radius)
