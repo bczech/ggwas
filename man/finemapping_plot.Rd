@@ -47,7 +47,8 @@ or a string such as \code{"chr1:1000000-50000000"}. Not needed when
 
 \item{pip_max_size}{Maximum point size (for PIP ≈ 1).}
 
-\item{set_colors}{Colors for credible sets.}
+\item{set_colors}{Colors for credible sets, interpolated when there are
+more sets than colors.}
 
 \item{nonsig_color}{Color for variants not in any credible set.}
 
