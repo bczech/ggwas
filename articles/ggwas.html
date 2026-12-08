@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggwas</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.14</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.15</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -628,24 +628,26 @@ overlap:</p>
 <h3 id="top-hits-table">Top hits table<a class="anchor" aria-label="anchor" href="#top-hits-table"></a>
 </h3>
 <p><code><a href="../reference/top_hits.html">top_hits()</a></code> extracts independent lead SNPs using
-window-based clumping (1 Mb by default), annotates each with an
-estimated cytoband, and optionally maps to the nearest gene. The result
-is a plain data.frame ready for export to a manuscript table:</p>
+window-based clumping (1 Mb by default) and optionally maps each to the
+nearest gene and to its cytoband (<code>cytobands</code>, a
+<code>GRanges</code> of bands such as the UCSC <code>cytoBand</code>
+table). The result is a plain data.frame ready for export to a
+manuscript table:</p>
 <div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/top_hits.html">top_hits</a></span><span class="op">(</span><span class="va">example_gwas</span>, p_threshold <span class="op">=</span> <span class="fl">0.001</span>, genes <span class="op">=</span> <span class="va">genes</span>, n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="co">#&gt; === Top 10 GWAS Hits ===</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  SNP       CHR BP        P        BETA     nearest_gene cytoband</span></span>
-<span><span class="co">#&gt;  rs4551863 10   12347484 1.19e-14 -0.65050 CAMK1D       10p2    </span></span>
-<span><span class="co">#&gt;  rs6815318 5     8647048 1.67e-14  0.22025 LOC105374647 5p1     </span></span>
-<span><span class="co">#&gt;  rs7084233 9    67050634 2.21e-14  0.09187 CNTNAP3P2    9q7     </span></span>
-<span><span class="co">#&gt;  rs3834775 11   55974589 3.20e-14 -0.44376 OR10AG1      11q6    </span></span>
-<span><span class="co">#&gt;  rs7664467 1   243745976 1.13e-13  0.27479 AKT3-IT1     1q25    </span></span>
-<span><span class="co">#&gt;  rs5643433 12   25442148 1.27e-13  0.37069 LMNTD1       12p3    </span></span>
-<span><span class="co">#&gt;  rs8682426 8    82835070 6.14e-12  0.31901 LOC105375931 8q9     </span></span>
-<span><span class="co">#&gt;  rs5807931 1    32792647 2.75e-11  0.14800 YARS1        1p4     </span></span>
-<span><span class="co">#&gt;  rs4355535 14   80736074 7.20e-11 -0.02754 CEP128       14q9    </span></span>
-<span><span class="co">#&gt;  rs8870315 2   123129235 7.36e-11  0.09318 LINC01826    2q13</span></span></code></pre></div>
+<span><span class="co">#&gt;  SNP       CHR BP        P        BETA     nearest_gene</span></span>
+<span><span class="co">#&gt;  rs4551863 10   12347484 1.19e-14 -0.65050 CAMK1D      </span></span>
+<span><span class="co">#&gt;  rs6815318 5     8647048 1.67e-14  0.22025 LOC105374647</span></span>
+<span><span class="co">#&gt;  rs7084233 9    67050634 2.21e-14  0.09187 CNTNAP3P2   </span></span>
+<span><span class="co">#&gt;  rs3834775 11   55974589 3.20e-14 -0.44376 OR10AG1     </span></span>
+<span><span class="co">#&gt;  rs7664467 1   243745976 1.13e-13  0.27479 AKT3-IT1    </span></span>
+<span><span class="co">#&gt;  rs5643433 12   25442148 1.27e-13  0.37069 LMNTD1      </span></span>
+<span><span class="co">#&gt;  rs8682426 8    82835070 6.14e-12  0.31901 LOC105375931</span></span>
+<span><span class="co">#&gt;  rs5807931 1    32792647 2.75e-11  0.14800 YARS1       </span></span>
+<span><span class="co">#&gt;  rs4355535 14   80736074 7.20e-11 -0.02754 CEP128      </span></span>
+<span><span class="co">#&gt;  rs8870315 2   123129235 7.36e-11  0.09318 LINC01826</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="region-highlights">Region highlights<a class="anchor" aria-label="anchor" href="#region-highlights"></a>
@@ -1193,7 +1195,7 @@ requirements:</p>
 <span><span class="co">#&gt; [13] BiocGenerics_0.58.1                     </span></span>
 <span><span class="co">#&gt; [14] generics_0.1.4                          </span></span>
 <span><span class="co">#&gt; [15] ggplot2_4.0.5                           </span></span>
-<span><span class="co">#&gt; [16] ggwas_0.99.14                           </span></span>
+<span><span class="co">#&gt; [16] ggwas_0.99.15                           </span></span>
 <span><span class="co">#&gt; [17] BiocStyle_2.40.0                        </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>

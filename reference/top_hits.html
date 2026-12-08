@@ -11,7 +11,7 @@ table."><meta property="og:image" content="https://bczech.github.io/ggwas/logo.p
 
     <a class="navbar-brand me-2" href="../index.html">ggwas</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.14</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.15</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,7 +51,8 @@ table.</p>
 <span>  clump_window <span class="op">=</span> <span class="fl">1e+06</span>,</span>
 <span>  genes <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  max_gene_distance <span class="op">=</span> <span class="fl">5e+05</span>,</span>
-<span>  n <span class="op">=</span> <span class="fl">20</span></span>
+<span>  n <span class="op">=</span> <span class="fl">20</span>,</span>
+<span>  cytobands <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -85,11 +86,18 @@ significant SNP within each window is retained.</p></dd>
 <dt id="arg-n">n<a class="anchor" aria-label="anchor" href="#arg-n"></a></dt>
 <dd><p>Maximum number of hits to return.</p></dd>
 
+
+<dt id="arg-cytobands">cytobands<a class="anchor" aria-label="anchor" href="#arg-cytobands"></a></dt>
+<dd><p>Optional cytogenetic bands as a <a href="https://rdrr.io/pkg/GenomicRanges/man/GRanges-class.html" class="external-link">GenomicRanges::GRanges</a>
+with the band name in a <code>name</code> column (e.g. <code>p36.33</code>, as in the UCSC
+<code>cytoBand</code> table). If provided, the band of each hit is added.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A data.frame with columns: SNP, CHR, BP, P, BETA, SE,
-nearest_gene (if genes provided), gene_distance, cytoband.</p>
+cytoband (if cytobands provided), nearest_gene and gene_distance (if
+genes provided).</p>
     </div>
 
     <div class="section level2">
@@ -98,17 +106,35 @@ nearest_gene (if genes provided), gene_distance, cytoband.</p>
 <span class="r-in"><span><span class="fu">top_hits</span><span class="op">(</span><span class="va">example_gwas</span>, p_threshold <span class="op">=</span> <span class="fl">0.001</span>, n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> === Top 10 GWAS Hits ===</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  SNP       CHR BP        P        BETA    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs4551863 10   12347484 1.19e-14 -0.65050</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs6815318 5     8647048 1.67e-14  0.22025</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs7084233 9    67050634 2.21e-14  0.09187</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs3834775 11   55974589 3.20e-14 -0.44376</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs7664467 1   243745976 1.13e-13  0.27479</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs5643433 12   25442148 1.27e-13  0.37069</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs8682426 8    82835070 6.14e-12  0.31901</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs5807931 1    32792647 2.75e-11  0.14800</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs4355535 14   80736074 7.20e-11 -0.02754</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs8870315 2   123129235 7.36e-11  0.09318</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Bands from a cytoband table (here two made-up bands on chr1)</span></span></span>
+<span class="r-in"><span><span class="va">bands</span> <span class="op">&lt;-</span> <span class="fu">GenomicRanges</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/GenomicRanges/man/GRanges-class.html" class="external-link">GRanges</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"chr1:1-125000000"</span>, <span class="st">"chr1:125000001-248956422"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>                                name <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"p1"</span>, <span class="st">"q1"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">top_hits</span><span class="op">(</span><span class="va">example_gwas</span>, p_threshold <span class="op">=</span> <span class="fl">0.001</span>, n <span class="op">=</span> <span class="fl">10</span>, cytobands <span class="op">=</span> <span class="va">bands</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> === Top 10 GWAS Hits ===</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  SNP       CHR BP        P        BETA     cytoband</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  rs4551863 10   12347484 1.19e-14 -0.65050 10p2    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  rs6815318 5     8647048 1.67e-14  0.22025 5p1     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  rs7084233 9    67050634 2.21e-14  0.09187 9q7     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  rs3834775 11   55974589 3.20e-14 -0.44376 11q6    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  rs7664467 1   243745976 1.13e-13  0.27479 1q25    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  rs5643433 12   25442148 1.27e-13  0.37069 12p3    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  rs8682426 8    82835070 6.14e-12  0.31901 8q9     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  rs5807931 1    32792647 2.75e-11  0.14800 1p4     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  rs4355535 14   80736074 7.20e-11 -0.02754 14q9    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  rs8870315 2   123129235 7.36e-11  0.09318 2q13    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs4551863 10   12347484 1.19e-14 -0.65050 &lt;NA&gt;    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs6815318 5     8647048 1.67e-14  0.22025 &lt;NA&gt;    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs7084233 9    67050634 2.21e-14  0.09187 &lt;NA&gt;    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs3834775 11   55974589 3.20e-14 -0.44376 &lt;NA&gt;    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs7664467 1   243745976 1.13e-13  0.27479 1q1     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs5643433 12   25442148 1.27e-13  0.37069 &lt;NA&gt;    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs8682426 8    82835070 6.14e-12  0.31901 &lt;NA&gt;    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs5807931 1    32792647 2.75e-11  0.14800 1p1     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs4355535 14   80736074 7.20e-11 -0.02754 &lt;NA&gt;    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  rs8870315 2   123129235 7.36e-11  0.09318 &lt;NA&gt;    </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

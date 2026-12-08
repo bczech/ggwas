@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggwas</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.14</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.15</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,6 +32,17 @@
       <small>Source: <a href="https://github.com/bczech/ggwas/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.99.15" id="ggwas-09915">ggwas 0.99.15<a class="anchor" aria-label="anchor" href="#ggwas-09915"></a></h2>
+<ul><li>
+<code><a href="../reference/top_hits.html">top_hits()</a></code> takes cytobands from a new <code>cytobands</code> argument (a <code>GRanges</code> of bands, e.g. the UCSC <code>cytoBand</code> table). The <code>cytoband</code> column was a guess from the position and named bands that do not exist, so it is now added only when bands are given.</li>
+<li>
+<code><a href="../reference/effect_compare_plot.html">effect_compare_plot()</a></code> aligns the effects of the second study to the alleles of the first, flipping the sign for swapped alleles and dropping variants whose alleles differ. A SNP listed more than once keeps its most significant row instead of multiplying the matches. New <code>a1</code> and <code>a2</code> arguments name the allele columns.</li>
+<li>
+<code><a href="../reference/pvalue_heatmap.html">pvalue_heatmap()</a></code> leaves bins without variants empty and draws them in <code>na_color</code>. Before, they were filled with 0 and looked like p = 1.</li>
+<li>
+<code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> and <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> of a column subset of a <code>gwas_data</code> object without <code>CHR</code> or <code>P</code> fall back to the data.frame methods instead of failing.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.99.14" id="ggwas-09914">ggwas 0.99.14<a class="anchor" aria-label="anchor" href="#ggwas-09914"></a></h2>
 <ul><li>

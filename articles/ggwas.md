@@ -608,26 +608,27 @@ manhattan_genes(
 
 [`top_hits()`](https://bczech.github.io/ggwas/reference/top_hits.md)
 extracts independent lead SNPs using window-based clumping (1 Mb by
-default), annotates each with an estimated cytoband, and optionally maps
-to the nearest gene. The result is a plain data.frame ready for export
-to a manuscript table:
+default) and optionally maps each to the nearest gene and to its
+cytoband (`cytobands`, a `GRanges` of bands such as the UCSC `cytoBand`
+table). The result is a plain data.frame ready for export to a
+manuscript table:
 
 ``` r
 
 top_hits(example_gwas, p_threshold = 0.001, genes = genes, n = 10)
 #> === Top 10 GWAS Hits ===
 #> 
-#>  SNP       CHR BP        P        BETA     nearest_gene cytoband
-#>  rs4551863 10   12347484 1.19e-14 -0.65050 CAMK1D       10p2    
-#>  rs6815318 5     8647048 1.67e-14  0.22025 LOC105374647 5p1     
-#>  rs7084233 9    67050634 2.21e-14  0.09187 CNTNAP3P2    9q7     
-#>  rs3834775 11   55974589 3.20e-14 -0.44376 OR10AG1      11q6    
-#>  rs7664467 1   243745976 1.13e-13  0.27479 AKT3-IT1     1q25    
-#>  rs5643433 12   25442148 1.27e-13  0.37069 LMNTD1       12p3    
-#>  rs8682426 8    82835070 6.14e-12  0.31901 LOC105375931 8q9     
-#>  rs5807931 1    32792647 2.75e-11  0.14800 YARS1        1p4     
-#>  rs4355535 14   80736074 7.20e-11 -0.02754 CEP128       14q9    
-#>  rs8870315 2   123129235 7.36e-11  0.09318 LINC01826    2q13
+#>  SNP       CHR BP        P        BETA     nearest_gene
+#>  rs4551863 10   12347484 1.19e-14 -0.65050 CAMK1D      
+#>  rs6815318 5     8647048 1.67e-14  0.22025 LOC105374647
+#>  rs7084233 9    67050634 2.21e-14  0.09187 CNTNAP3P2   
+#>  rs3834775 11   55974589 3.20e-14 -0.44376 OR10AG1     
+#>  rs7664467 1   243745976 1.13e-13  0.27479 AKT3-IT1    
+#>  rs5643433 12   25442148 1.27e-13  0.37069 LMNTD1      
+#>  rs8682426 8    82835070 6.14e-12  0.31901 LOC105375931
+#>  rs5807931 1    32792647 2.75e-11  0.14800 YARS1       
+#>  rs4355535 14   80736074 7.20e-11 -0.02754 CEP128      
+#>  rs8870315 2   123129235 7.36e-11  0.09318 LINC01826
 ```
 
 ### Region highlights
@@ -1271,7 +1272,7 @@ sessionInfo()
 #> [13] BiocGenerics_0.58.1                     
 #> [14] generics_0.1.4                          
 #> [15] ggplot2_4.0.5                           
-#> [16] ggwas_0.99.14                           
+#> [16] ggwas_0.99.15                           
 #> [17] BiocStyle_2.40.0                        
 #> 
 #> loaded via a namespace (and not attached):

@@ -17,6 +17,8 @@ effect_compare_plot(
   beta = NULL,
   se = NULL,
   p = NULL,
+  a1 = NULL,
+  a2 = NULL,
   labels = c("Study 1", "Study 2"),
   p_threshold = 5e-08,
   show_ci = TRUE,
@@ -33,12 +35,17 @@ effect_compare_plot(
 - gwas1, gwas2:
 
   `gwas_data` objects or data.frames. Variants are matched on the SNP
-  column.
+  column; a SNP listed more than once keeps its most significant row.
+  When both inputs have the effect and the other allele, the effects of
+  the second study are aligned to the alleles of the first (the sign is
+  flipped for swapped alleles) and variants whose alleles do not match
+  are dropped.
 
-- snp, beta, se, p:
+- snp, beta, se, p, a1, a2:
 
-  Column name overrides applied to both inputs when they are plain
-  data.frames.
+  Column name overrides (SNP, effect size, standard error, p-value,
+  effect allele, other allele) applied to both inputs when they are
+  plain data.frames.
 
 - labels:
 

@@ -1,5 +1,26 @@
 # Changelog
 
+## ggwas 0.99.15
+
+- [`top_hits()`](https://bczech.github.io/ggwas/reference/top_hits.md)
+  takes cytobands from a new `cytobands` argument (a `GRanges` of bands,
+  e.g. the UCSC `cytoBand` table). The `cytoband` column was a guess
+  from the position and named bands that do not exist, so it is now
+  added only when bands are given.
+- [`effect_compare_plot()`](https://bczech.github.io/ggwas/reference/effect_compare_plot.md)
+  aligns the effects of the second study to the alleles of the first,
+  flipping the sign for swapped alleles and dropping variants whose
+  alleles differ. A SNP listed more than once keeps its most significant
+  row instead of multiplying the matches. New `a1` and `a2` arguments
+  name the allele columns.
+- [`pvalue_heatmap()`](https://bczech.github.io/ggwas/reference/pvalue_heatmap.md)
+  leaves bins without variants empty and draws them in `na_color`.
+  Before, they were filled with 0 and looked like p = 1.
+- [`print()`](https://rdrr.io/r/base/print.html) and
+  [`summary()`](https://rdrr.io/r/base/summary.html) of a column subset
+  of a `gwas_data` object without `CHR` or `P` fall back to the
+  data.frame methods instead of failing.
+
 ## ggwas 0.99.14
 
 - [`genetic_correlation()`](https://bczech.github.io/ggwas/reference/genetic_correlation.md)
