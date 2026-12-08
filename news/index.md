@@ -26,6 +26,18 @@
   with `group` uses the `p` column instead of `P`.
 - [`finemapping_plot()`](https://bczech.github.io/ggwas/reference/finemapping_plot.md)
   colors all credible sets when there are more sets than `set_colors`.
+- [`miami_plot()`](https://bczech.github.io/ggwas/reference/miami_plot.md)
+  uses one set of chromosome offsets and x limits for both panels, so a
+  variant sits at the same x in each. `bottom_highlight` and
+  `bottom_label` are now drawn.
+- [`circular_manhattan()`](https://bczech.github.io/ggwas/reference/circular_manhattan.md)
+  with several datasets uses the same chromosome angles in every ring.
+- [`locus_plot()`](https://bczech.github.io/ggwas/reference/locus_plot.md)
+  spans the whole region on the x axis, so the gene track and the
+  [`coloc_plot()`](https://bczech.github.io/ggwas/reference/coloc_plot.md)
+  panels line up.
+  [`coloc_plot()`](https://bczech.github.io/ggwas/reference/coloc_plot.md)
+  now rings `highlight_snps` in both panels.
 
 ## ggwas 0.99.13
 

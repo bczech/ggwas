@@ -74,7 +74,7 @@ coloc_plot(
 
 - highlight_snps:
 
-  SNPs to highlight in both panels.
+  SNP IDs to ring in red in both panels.
 
 - point_size:
 
