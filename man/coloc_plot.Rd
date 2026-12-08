@@ -46,7 +46,7 @@ or a string such as \code{"chr1:1000000-30000000"}. Not needed when
 
 \item{bottom_title}{Label for the bottom panel.}
 
-\item{highlight_snps}{SNPs to highlight in both panels.}
+\item{highlight_snps}{SNP IDs to ring in red in both panels.}
 
 \item{point_size}{Point size.}
 

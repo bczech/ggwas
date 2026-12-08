@@ -115,7 +115,9 @@ locus_plot <- function(data,
     }
   }
 
+  # x spans the whole region, as in gene_track(), so stacked panels line up
   plt <- plt +
+    scale_x_continuous(limits = c(region_start, region_end) / 1e6) +
     labs(x = paste0("Position on chr", int_to_chr(region_chr), " (Mb)"),
          y = expression(-log[10](italic(p))),
          title = title) +

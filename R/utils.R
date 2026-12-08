@@ -236,10 +236,13 @@ calc_lambda <- function(p) {
 }
 
 #' Add cumulative base pair positions for genome-wide plotting
+#'
+#' `chr_max` (named by chromosome number) sets the chromosome lengths, so
+#' several panels can share one x axis.
 #' @noRd
-add_cumulative_bp <- function(data) {
+add_cumulative_bp <- function(data, chr_max = NULL) {
   chr_f <- data$CHR
-  max_bp_raw <- tapply(data$BP, chr_f, max)
+  max_bp_raw <- if (is.null(chr_max)) tapply(data$BP, chr_f, max) else chr_max
   chrs <- as.integer(names(max_bp_raw))
   ord <- order(chrs)
   chrs <- chrs[ord]

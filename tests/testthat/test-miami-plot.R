@@ -19,3 +19,18 @@ test_that("miami_plot accepts custom colors", {
     colors = c("red", "blue"))
   expect_true(inherits(plt, "patchwork") || inherits(plt, "ggplot"))
 })
+
+test_that("miami_plot puts a variant at the same x in both panels", {
+  top <- data.frame(CHR = c(1L, 1L, 2L, 3L), BP = c(1e6, 200e6, 10e6, 100e6),
+                    P = c(0.5, 0.5, 1e-9, 0.5), SNP = c("a", "b", "rsX", "c"))
+  bot <- data.frame(CHR = c(1L, 1L, 2L, 3L), BP = c(1e6, 100e6, 10e6, 200e6),
+                    P = c(0.5, 0.5, 1e-9, 0.5), SNP = c("a", "b", "rsX", "c"))
+  m <- miami_plot(top, bot, bottom_highlight = "rsX", bottom_label = "rsX")
+  x_of <- function(p) p$data$BP_CUM[p$data$SNP == "rsX"]
+  x_range <- function(p) ggplot2::ggplot_build(p)$layout$panel_params[[1]]$x.range
+  expect_equal(x_of(m[[1]]), x_of(m[[2]]))
+  expect_equal(x_range(m[[1]]), x_range(m[[2]]))
+  geoms <- vapply(m[[2]]$layers, function(l) class(l$geom)[1], "")
+  expect_true("GeomTextRepel" %in% geoms)
+  expect_equal(sum(geoms == "GeomPoint"), 2)
+})

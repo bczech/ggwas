@@ -16,7 +16,7 @@
 #' @param ld_colors Colors for LD bins.
 #' @param top_title Label for the top panel.
 #' @param bottom_title Label for the bottom panel.
-#' @param highlight_snps SNPs to highlight in both panels.
+#' @param highlight_snps SNP IDs to ring in red in both panels.
 #' @param point_size Point size.
 #' @param title Overall title.
 #' @return A patchwork composition of two locus plots.
@@ -69,9 +69,30 @@ coloc_plot <- function(gwas1,
     labs(y = expression(-log[10](italic(p))),
          title = bottom_title)
 
+  if (!is.null(highlight_snps)) {
+    p_top <- .coloc_highlight(p_top, highlight_snps, point_size)
+    p_bottom <- .coloc_highlight(p_bottom, highlight_snps, point_size)
+  }
+
   combined <- patchwork::wrap_plots(p_top, p_bottom, ncol = 1, heights = c(1, 1))
   if (!is.null(title)) {
     combined <- combined + patchwork::plot_annotation(title = title)
   }
   combined
+}
+
+#' Ring the highlighted SNPs of one coloc_plot() panel
+#' @noRd
+.coloc_highlight <- function(plt, snps, point_size) {
+  d <- plt$data
+  if (!"SNP" %in% names(d)) return(plt)
+  hl <- d[d$SNP %in% snps, , drop = FALSE]
+  if (nrow(hl) == 0) return(plt)
+  plt + geom_point(
+    data = hl,
+    aes(x = .data$BP / 1e6, y = .data$LOG10P),
+    shape = 21, size = point_size * 2, stroke = 1,
+    color = "#E74C3C", fill = NA,
+    inherit.aes = FALSE
+  )
 }

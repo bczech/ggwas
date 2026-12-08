@@ -102,6 +102,65 @@ manhattan_plot <- function(data,
                            y_limit = NULL,
                            y_truncate = NULL,
                            title = NULL) {
+  .manhattan_plot(
+    data = data,
+    chr = chr,
+    bp = bp,
+    p = p,
+    snp = snp,
+    colors = colors,
+    point_size = point_size,
+    alpha = alpha,
+    genome_wide = genome_wide,
+    suggestive = suggestive,
+    threshold_colors = threshold_colors,
+    highlight_snps = highlight_snps,
+    highlight_color = highlight_color,
+    highlight_size = highlight_size,
+    label_snps = label_snps,
+    label_top_n = label_top_n,
+    label_column = label_column,
+    downsample = downsample,
+    downsample_n = downsample_n,
+    chromosomes = chromosomes,
+    chr_labels = chr_labels,
+    y_metric = y_metric,
+    y_limit = y_limit,
+    y_truncate = y_truncate,
+    title = title
+  )
+}
+
+#' Manhattan plot body; `chr_max` shares chromosome lengths across panels and
+#' `y_reverse` draws -log10(p) downwards (bottom panel of a Miami plot)
+#' @noRd
+.manhattan_plot <- function(data,
+                            chr = NULL,
+                            bp = NULL,
+                            p = NULL,
+                            snp = NULL,
+                            colors = c("#1A5276", "#76D7C4"),
+                            point_size = 0.8,
+                            alpha = 1,
+                            genome_wide = 5e-8,
+                            suggestive = 1e-5,
+                            threshold_colors = c("#E74C3C", "#3498DB"),
+                            highlight_snps = NULL,
+                            highlight_color = "#E74C3C",
+                            highlight_size = 2,
+                            label_snps = NULL,
+                            label_top_n = NULL,
+                            label_column = "SNP",
+                            downsample = TRUE,
+                            downsample_n = 200000,
+                            chromosomes = NULL,
+                            chr_labels = NULL,
+                            y_metric = "p",
+                            y_limit = NULL,
+                            y_truncate = NULL,
+                            title = NULL,
+                            chr_max = NULL,
+                            y_reverse = FALSE) {
 
   if (!inherits(data, "gwas_data")) {
     data <- as_gwas_data(data, chr = chr, bp = bp, snp = snp, p = p)
@@ -136,8 +195,13 @@ manhattan_plot <- function(data,
     y_label <- expression(-log[10](italic(p)))
   }
 
-  data <- add_cumulative_bp(data)
+  data <- add_cumulative_bp(data, chr_max = chr_max)
   chr_info <- attr(data, "chr_info")
+  # with shared lengths, every panel spans the same genome
+  x_limits <- NULL
+  if (!is.null(chr_max)) {
+    x_limits <- c(0, max(chr_info$cumstart + chr_info$max_bp))
+  }
   data$CHR_F <- factor(data$CHR)
 
   if (is.null(chr_labels)) {
@@ -145,6 +209,12 @@ manhattan_plot <- function(data,
   } else if (identical(chr_labels, "odd")) {
     chr_labels <- int_to_chr(chr_info$CHR)
     chr_labels[seq(2, length(chr_labels), by = 2)] <- ""
+  }
+
+  y_scale <- if (y_reverse) {
+    ggplot2::scale_y_reverse(expand = ggplot2::expansion(mult = c(0.12, 0.02)))
+  } else {
+    scale_y_continuous(expand = ggplot2::expansion(mult = c(0.02, 0.12)))
   }
 
   plt <- ggplot(data, aes(x = .data$BP_CUM, y = .data$LOG10P,
@@ -157,11 +227,10 @@ manhattan_plot <- function(data,
     scale_x_continuous(
       breaks = chr_info$center,
       labels = chr_labels,
+      limits = x_limits,
       expand = c(0.01, 0)
     ) +
-    scale_y_continuous(
-      expand = ggplot2::expansion(mult = c(0.02, 0.12))
-    ) +
+    y_scale +
     labs(x = "Chromosome",
          y = y_label,
          title = title) +
@@ -207,10 +276,12 @@ manhattan_plot <- function(data,
   if (!is.null(label_data) && nrow(label_data) > 0 && label_column %in% names(label_data)) {
     label_data <- label_data[!duplicated(label_data[[label_column]]), , drop = FALSE]
     # push labels up into the empty headroom above the peaks
+    # (ylim is on the transformed scale, so negated when y is reversed)
     y_hi <- max(data$LOG10P, na.rm = TRUE)
+    label_ylim <- if (y_reverse) c(NA, -y_hi * 1.02) else c(y_hi * 1.02, NA)
     plt <- plt + .snp_repel(
       aes(x = .data$BP_CUM, y = .data$LOG10P, label = .data[[label_column]]),
-      data = label_data, direction = "both", ylim = c(y_hi * 1.02, NA)
+      data = label_data, direction = "both", ylim = label_ylim
     )
   }
 
@@ -262,7 +333,8 @@ manhattan_plot <- function(data,
       scale_color_chromosome(colors = colors, chromosomes = chr_info$CHR,
                              guide = "none") +
       scale_x_continuous(
-        breaks = chr_info$center, labels = chr_labels, expand = c(0.01, 0)
+        breaks = chr_info$center, labels = chr_labels, limits = x_limits,
+        expand = c(0.01, 0)
       ) +
       scale_y_continuous(
         breaks = all_breaks_plot, labels = all_breaks_real,

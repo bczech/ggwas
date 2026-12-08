@@ -49,3 +49,13 @@ test_that("locus_plot adds a gene track from GRanges", {
     "GRanges"
   )
 })
+
+test_that("locus_plot spans the region, as the gene track does", {
+  d <- data.frame(CHR = 1L, BP = c(1.45e6, 1.5e6, 1.9e6), P = c(0.1, 1e-9, 0.1),
+                  SNP = c("t1", "rsX", "t3"))
+  g <- GenomicRanges::GRanges("chr1", IRanges::IRanges(1.49e6, 1.51e6),
+                              gene_name = "GENEX")
+  lp <- locus_plot(d, region = "chr1:1000000-2000000", genes = g)
+  x_range <- function(p) ggplot2::ggplot_build(p)$layout$panel_params[[1]]$x.range
+  expect_equal(x_range(lp[[1]]), x_range(lp[[2]]))
+})
