@@ -1,5 +1,32 @@
 # Changelog
 
+## ggwas 0.99.14
+
+- [`genetic_correlation()`](https://bczech.github.io/ggwas/reference/genetic_correlation.md)
+  shows each pair of traits once in the lower triangle and keeps every
+  diagonal cell. Before, the mask cut along the wrong diagonal, so some
+  pairs were drawn twice and others not at all
+  ([\#10](https://github.com/bczech/ggwas/issues/10), thanks to
+  Chen-Yang Su).
+- [`genetic_correlation()`](https://bczech.github.io/ggwas/reference/genetic_correlation.md)
+  reads factor `trait1`/`trait2` columns by name, and
+  [`locus_plot()`](https://bczech.github.io/ggwas/reference/locus_plot.md)
+  matches `ld` to factor SNP IDs by name. Before, both used the factor
+  codes and put values on the wrong cells or points.
+- [`highlight_regions()`](https://bczech.github.io/ggwas/reference/highlight_regions.md)
+  draws regions at their real positions on the Manhattan plot, also with
+  `chr_labels = "odd"`.
+- [`pvalue_heatmap()`](https://bczech.github.io/ggwas/reference/pvalue_heatmap.md)
+  keeps bins past the hg38 chromosome ends, so hits there (e.g. hg19 or
+  non-human data) are no longer dropped.
+- `snp_density(style = "points")` keeps the rows of chromosomes removed
+  by `downsample_n`, so centromeres and outlines stay on their
+  chromosomes.
+- [`qq_plot()`](https://bczech.github.io/ggwas/reference/qq_plot.md)
+  with `group` uses the `p` column instead of `P`.
+- [`finemapping_plot()`](https://bczech.github.io/ggwas/reference/finemapping_plot.md)
+  colors all credible sets when there are more sets than `set_colors`.
+
 ## ggwas 0.99.13
 
 - P-values below the double range (about 1e-323), which R stores as 0,

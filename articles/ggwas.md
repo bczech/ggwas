@@ -112,6 +112,8 @@ library(ggplot2)
 library(GenomicRanges)
 library(GenomeInfoDb)
 library(rtracklayer)
+#> Warning: replacing previous import 'S4Arrays::makeNindexFromArrayViewport' by
+#> 'DelayedArray::makeNindexFromArrayViewport' when loading 'SummarizedExperiment'
 
 data(example_gwas)
 example_gwas
@@ -1269,7 +1271,7 @@ sessionInfo()
 #> [13] BiocGenerics_0.58.1                     
 #> [14] generics_0.1.4                          
 #> [15] ggplot2_4.0.5                           
-#> [16] ggwas_0.99.13                           
+#> [16] ggwas_0.99.14                           
 #> [17] BiocStyle_2.40.0                        
 #> 
 #> loaded via a namespace (and not attached):

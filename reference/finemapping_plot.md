@@ -74,7 +74,8 @@ finemapping_plot(
 
 - set_colors:
 
-  Colors for credible sets.
+  Colors for credible sets, interpolated when there are more sets than
+  colors.
 
 - nonsig_color:
 

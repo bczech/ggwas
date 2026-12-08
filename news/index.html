@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggwas</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.13</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.14</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,6 +32,23 @@
       <small>Source: <a href="https://github.com/bczech/ggwas/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.99.14" id="ggwas-09914">ggwas 0.99.14<a class="anchor" aria-label="anchor" href="#ggwas-09914"></a></h2>
+<ul><li>
+<code><a href="../reference/genetic_correlation.html">genetic_correlation()</a></code> shows each pair of traits once in the lower triangle and keeps every diagonal cell. Before, the mask cut along the wrong diagonal, so some pairs were drawn twice and others not at all (<a href="https://github.com/bczech/ggwas/issues/10" class="external-link">#10</a>, thanks to Chen-Yang Su).</li>
+<li>
+<code><a href="../reference/genetic_correlation.html">genetic_correlation()</a></code> reads factor <code>trait1</code>/<code>trait2</code> columns by name, and <code><a href="../reference/locus_plot.html">locus_plot()</a></code> matches <code>ld</code> to factor SNP IDs by name. Before, both used the factor codes and put values on the wrong cells or points.</li>
+<li>
+<code><a href="../reference/highlight_regions.html">highlight_regions()</a></code> draws regions at their real positions on the Manhattan plot, also with <code>chr_labels = "odd"</code>.</li>
+<li>
+<code><a href="../reference/pvalue_heatmap.html">pvalue_heatmap()</a></code> keeps bins past the hg38 chromosome ends, so hits there (e.g. hg19 or non-human data) are no longer dropped.</li>
+<li>
+<code>snp_density(style = "points")</code> keeps the rows of chromosomes removed by <code>downsample_n</code>, so centromeres and outlines stay on their chromosomes.</li>
+<li>
+<code><a href="../reference/qq_plot.html">qq_plot()</a></code> with <code>group</code> uses the <code>p</code> column instead of <code>P</code>.</li>
+<li>
+<code><a href="../reference/finemapping_plot.html">finemapping_plot()</a></code> colors all credible sets when there are more sets than <code>set_colors</code>.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.99.13" id="ggwas-09913">ggwas 0.99.13<a class="anchor" aria-label="anchor" href="#ggwas-09913"></a></h2>
 <ul><li>P-values below the double range (about 1e-323), which R stores as 0, keep their exact -log10(p) in a <code>LOG10P</code> column. It is taken from a -log10(p) column, from p-values read as text (e.g. <code>1e-400</code>) or from a <code>LOG10P</code> column next to <code>P</code>, and all plots, <code><a href="../reference/top_hits.html">top_hits()</a></code> and <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> use it. Before, these variants were dropped from the plots (<a href="https://github.com/bczech/ggwas/issues/2" class="external-link">#2</a>).</li>
