@@ -15,6 +15,8 @@
 * `genetic_correlation()` without the diagonal no longer draws an empty
   first row and last column, and its x labels stay rotated when a complete
   theme such as `theme_nature()` is added.
+* `phewas_plot()` keeps `category_label_angle` when a complete theme is
+  added; the category names used to overlap.
 
 # ggwas 0.99.15
 
