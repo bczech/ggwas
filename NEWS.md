@@ -2,6 +2,8 @@
 
 * The break mark of `y_truncate` no longer hides points near the left edge
   of the panel; its white box now covers only the axis line.
+* `gene_track()` keeps its row numbers hidden when a complete theme is
+  added, e.g. `locus_plot(genes = ) & theme_nature()`.
 
 # ggwas 0.99.15
 
