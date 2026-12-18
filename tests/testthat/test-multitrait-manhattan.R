@@ -52,3 +52,16 @@ test_that("multitrait_manhattan with three traits works as expected", {
   plt <- multitrait_manhattan(A = df1, B = df2, C = df3)
   expect_s3_class(plt, "ggplot")
 })
+
+test_that("multitrait_manhattan accepts traits with different columns", {
+  df1 <- data.frame(CHR = rep(1:2, each = 30),
+    BP = rep(seq(1e6, 30e6, length.out = 30), 2),
+    P = runif(60), SNP = paste0("rs", 1:60))
+  df2 <- df1
+  df2$BETA <- rnorm(60)
+  df2$AF <- runif(60)
+  plt <- multitrait_manhattan(A = df1, B = df2, highlight_shared = TRUE)
+  expect_s3_class(plt, "ggplot")
+  expect_setequal(levels(plt$data$trait), c("A", "B"))
+  expect_equal(nrow(plt$data), 120)
+})
