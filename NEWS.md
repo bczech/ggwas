@@ -24,6 +24,8 @@
 * The `gwas_summary()` top-hits table lists one variant per locus (lowest
   p within 1 Mb), as `top_hits()` does. It used to repeat variants of the
   strongest locus.
+* `coloc_plot()` with `lead_snp` and `flank` shows the same window in both
+  panels. The top panel used the default 500 kb flank.
 
 # ggwas 0.99.15
 
