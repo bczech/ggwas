@@ -8,6 +8,8 @@
   so up to ten sets no longer get interpolated, look-alike colours.
 * `locus_plot()` draws variants missing from `ld` in grey ("no r2"). They
   used to get r2 = 0 and the colour of the lowest LD bin.
+* `multitrait_manhattan()` accepts traits with different optional columns,
+  e.g. one with allele frequencies and one without. It used to stop.
 
 # ggwas 0.99.15
 
