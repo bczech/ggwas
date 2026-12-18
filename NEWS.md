@@ -12,6 +12,9 @@
   e.g. one with allele frequencies and one without. It used to stop.
 * `trumpet_plot()` power curves are smooth at low allele frequencies. They
   were computed on a linear MAF grid and showed a kink on the log axis.
+* `genetic_correlation()` without the diagonal no longer draws an empty
+  first row and last column, and its x labels stay rotated when a complete
+  theme such as `theme_nature()` is added.
 
 # ggwas 0.99.15
 
