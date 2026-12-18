@@ -1,3 +1,8 @@
+# ggwas 0.99.17
+
+* The break mark of `y_truncate` no longer hides points near the left edge
+  of the panel; its white box now covers only the axis line.
+
 # ggwas 0.99.15
 
 * `top_hits()` takes cytobands from a new `cytobands` argument (a `GRanges`
