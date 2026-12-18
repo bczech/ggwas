@@ -78,11 +78,12 @@ test_that("manhattan_plot thinning keeps the background and the top labels", {
   df <- data.frame(CHR = rep(1:3, each = n / 3), BP = rep(seq_len(n / 3) * 100, 3),
                    P = sample(c(10^-runif(20000, 3, 40), runif(10000, 1e-3, 1))),
                    SNP = paste0("rs", seq_len(n)))
-  df$P[c(10, 11)] <- c(1e-60, 2e-60)
-  plt <- suppressMessages(manhattan_plot(df, downsample_n = 1000, label_top_n = 2))
+  # rs10 and rs11 fall into one grid cell
+  df$P[c(10, 11, 20000)] <- c(3e-60, 3.01e-60, 1e-80)
+  plt <- suppressMessages(manhattan_plot(df, downsample_n = 1000, label_top_n = 3))
   expect_lt(nrow(plt$data), n)
   expect_gt(sum(plt$data$P >= 1e-3), 100)
-  expect_true(all(c("rs10", "rs11") %in% plt$data$SNP))
+  expect_true(all(c("rs10", "rs11", "rs20000") %in% plt$data$SNP))
 })
 
 test_that("manhattan_plot thins on the broken y-axis scale", {
