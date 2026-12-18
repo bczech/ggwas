@@ -51,3 +51,10 @@ test_that("phewas_plot hidden categories works as expected", {
   plt <- phewas_plot(phewas_data, show_categories = FALSE)
   expect_s3_class(plt, "ggplot")
 })
+
+test_that("phewas_plot keeps category labels rotated under a complete theme", {
+  df <- data.frame(phenotype = paste0("ph", 1:6), p = 10^-(1:6),
+                   category = rep(c("A", "B", "C"), each = 2))
+  plt <- phewas_plot(df, category_label_angle = 30) + theme_nature()
+  expect_equal(plt$scales$get_scales("x")$guide$params$angle, 30)
+})
