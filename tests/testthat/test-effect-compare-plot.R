@@ -39,3 +39,13 @@ test_that("effect_compare_plot keeps one row per duplicated SNP", {
   expect_equal(nrow(d), 2)
   expect_equal(d$b1[d$SNP == "rs1"], 0.5)
 })
+
+test_that("effect_compare_plot legend lists only the classes that are drawn", {
+  d1 <- data.frame(SNP = paste0("rs", 1:6), BETA = c(1, 2, 3, -1, -2, 1),
+                   P = 1e-10)
+  d2 <- data.frame(SNP = paste0("rs", 1:6), BETA = c(1, 2, 3, -1, -2, -1),
+                   P = 1e-10)
+  plt <- effect_compare_plot(d1, d2, show_ci = FALSE, label_top_n = 0)
+  lim <- ggplot2::ggplot_build(plt)$plot$scales$get_scales("colour")$get_limits()
+  expect_equal(lim, c("concordant", "discordant"))
+})
