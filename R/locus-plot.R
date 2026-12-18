@@ -24,7 +24,7 @@
 #' @param lead_snp_size Size for the lead SNP marker.
 #' @param title Plot title.
 #' @return A ggplot object, or a patchwork composition when `genes` is
-#'   provided.
+#'   provided (add a theme to both panels with `&`).
 #' @export
 #' @examples
 #' data(example_gwas, package = "ggwas")

@@ -16,13 +16,17 @@
 #' @param title Overall title.
 #' @param theme_fn Theme function to apply (default [theme_gwas()]).
 #' @param layout Layout arrangement: "auto", "wide", or "tall".
-#' @return A patchwork composition.
+#' @return A patchwork composition. Add a theme to every panel with `&`
+#'   (or pass it as `theme_fn`); `+` changes only the last panel.
 #' @export
 #' @examples
 #' data(example_gwas)
 #'
 #' # Full summary dashboard
 #' gwas_summary(example_gwas)
+#'
+#' # One theme for all panels
+#' gwas_summary(example_gwas) & theme_nature()
 #'
 #' # Manhattan and QQ only
 #' gwas_summary(example_gwas, panels = c("manhattan", "qq"))
