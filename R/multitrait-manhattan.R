@@ -92,7 +92,9 @@ multitrait_manhattan <- function(...,
     d
   })
 
-  combined <- do.call(rbind, all_data)
+  # traits can carry different optional columns (BETA, AF, ...)
+  cols <- Reduce(intersect, lapply(all_data, names))
+  combined <- do.call(rbind, lapply(all_data, `[`, cols))
   combined <- add_cumulative_bp(combined)
   chr_info <- attr(combined, "chr_info")
   combined$trait <- factor(combined$trait, levels = trait_names)
