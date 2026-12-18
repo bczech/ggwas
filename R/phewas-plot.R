@@ -104,15 +104,14 @@ phewas_plot <- function(data,
   }
 
   if (show_categories) {
+    # the angle lives in the guide so that a complete theme keeps it
     plt <- plt + scale_x_continuous(
       breaks = cat_centers,
       labels = names(cat_centers),
-      expand = c(0.02, 0)
+      expand = c(0.02, 0),
+      guide = ggplot2::guide_axis(angle = category_label_angle)
     ) +
-      ggplot2::theme(
-        axis.text.x = element_text(angle = category_label_angle,
-                                   hjust = 1, vjust = 1, size = 6)
-      )
+      ggplot2::theme(axis.text.x = element_text(size = 6))
   } else {
     plt <- plt + scale_x_continuous(breaks = NULL, expand = c(0.02, 0))
   }
