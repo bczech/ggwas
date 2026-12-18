@@ -376,11 +376,12 @@ manhattan_plot <- function(data,
 
     y_frac_break <- break_from / y_top
 
+    # the white box only hides the axis line; a wider box covered points
     break_grob <- grid::grobTree(
       grid::rectGrob(
         x = grid::unit(0, "npc"),
         y = grid::unit(y_frac_break, "npc"),
-        width = grid::unit(12, "mm"),
+        width = grid::unit(2, "mm"),
         height = grid::unit(10, "mm"),
         just = "centre",
         gp = grid::gpar(fill = "white", col = NA)
