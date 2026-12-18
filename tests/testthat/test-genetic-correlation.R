@@ -66,3 +66,25 @@ test_that("genetic_correlation reads factor trait columns by name", {
   expect_equal(rg_of("Zeta", "Alpha"), 0.1)
   expect_equal(rg_of("Zeta", "Mid"), 0.2)
 })
+
+test_that("genetic_correlation drops the empty row and column without the diagonal", {
+  traits <- c("A", "B", "C", "D")
+  rg <- diag(4)
+  dimnames(rg) <- list(traits, traits)
+  rg[lower.tri(rg)] <- c(0.1, 0.2, 0.3, 0.4, 0.5, 0.6)
+  rg[upper.tri(rg)] <- t(rg)[upper.tri(rg)]
+
+  b <- ggplot2::ggplot_build(genetic_correlation(rg, cluster = FALSE))
+  expect_equal(b$layout$panel_params[[1]]$x$get_labels(), c("A", "B", "C"))
+  expect_equal(b$layout$panel_params[[1]]$y$get_labels(), c("D", "C", "B"))
+
+  b_diag <- ggplot2::ggplot_build(
+    genetic_correlation(rg, cluster = FALSE, show_diagonal = TRUE))
+  expect_length(b_diag$layout$panel_params[[1]]$x$get_labels(), 4)
+})
+
+test_that("genetic_correlation keeps rotated labels under a complete theme", {
+  rg <- matrix(c(1, 0.3, 0.3, 1), 2, dimnames = list(c("A", "B"), c("A", "B")))
+  plt <- genetic_correlation(rg, cluster = FALSE) + theme_nature()
+  expect_equal(plt$scales$get_scales("x")$guide$params$angle, 55)
+})
