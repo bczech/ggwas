@@ -21,6 +21,9 @@
   An unused "ns" used to appear without a key.
 * `multitrait_manhattan()` legend keys are drawn at size 3 instead of the
   point size, so the trait colours can be told apart.
+* The `gwas_summary()` top-hits table lists one variant per locus (lowest
+  p within 1 Mb), as `top_hits()` does. It used to repeat variants of the
+  strongest locus.
 
 # ggwas 0.99.15
 
