@@ -87,3 +87,9 @@ test_that("gene_track takes gene symbols from an EnsDb", {
   p <- gene_track(edb, "chr17:7660000-7690000")
   expect_true("TP53" %in% track_genes(p))
 })
+
+test_that("gene_track shows no y breaks after a complete theme is added", {
+  p <- gene_track(make_genes(), region = "chr1:1-10000000") + ggplot2::theme_grey()
+  breaks <- ggplot2::ggplot_build(p)$layout$panel_params[[1]]$y$breaks
+  expect_true(all(is.na(breaks)))
+})
