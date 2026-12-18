@@ -115,7 +115,7 @@ effect_compare_plot <- function(gwas1, gwas2,
 
   plt <- plt +
     geom_point(aes(color = .data$class), size = point_size, alpha = 0.75) +
-    scale_color_manual(values = colors, name = NULL, drop = FALSE) +
+    scale_color_manual(values = colors, name = NULL) +
     labs(x = paste(labels[1], "effect"), y = paste(labels[2], "effect"),
          title = title) +
     theme_gwas()
