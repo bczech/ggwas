@@ -6,6 +6,8 @@
   added, e.g. `locus_plot(genes = ) & theme_nature()`.
 * `finemapping_plot()` has ten default credible-set colours instead of five,
   so up to ten sets no longer get interpolated, look-alike colours.
+* `locus_plot()` draws variants missing from `ld` in grey ("no r2"). They
+  used to get r2 = 0 and the colour of the lowest LD bin.
 
 # ggwas 0.99.15
 
