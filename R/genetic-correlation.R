@@ -112,6 +112,11 @@ genetic_correlation <- function(rg_matrix,
   upper_mask <- match(as.character(plot_df$trait1), traits) >
     match(as.character(plot_df$trait2), traits)
   plot_df$rg[upper_mask] <- NA
+  # without the diagonal the first row and the last column are empty
+  if (!show_diagonal && n > 1) {
+    plot_df <- plot_df[plot_df$trait2 != traits[1] & plot_df$trait1 != traits[n], ,
+                       drop = FALSE]
+  }
 
   plot_df$label <- ""
   show_idx <- !is.na(plot_df$rg)
