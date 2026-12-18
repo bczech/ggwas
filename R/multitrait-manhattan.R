@@ -87,12 +87,23 @@ multitrait_manhattan <- function(...,
     }
     d <- d[.drawable_p(d), , drop = FALSE]
     d$LOG10P <- .neglog10p(d)
-    if (downsample && nrow(d) > downsample_n) {
-      d <- smart_downsample(d, y = d$LOG10P)
-    }
     d$trait <- nm
     d
   })
+
+  if (downsample) {
+    # variants significant in two or more traits get highlighted, so keep them
+    shared <- NULL
+    if (highlight_shared && !is.null(genome_wide)) {
+      sig <- unlist(lapply(all_data, function(d) unique(d$SNP[which(d$P < genome_wide)])))
+      shared <- names(which(table(sig) >= 2))
+    }
+    all_data <- lapply(all_data, function(d) {
+      if (nrow(d) <= downsample_n) return(d)
+      keep <- if ("SNP" %in% names(d)) d$SNP %in% shared
+      smart_downsample(d, y = d$LOG10P, keep = keep)
+    })
+  }
 
   combined <- do.call(rbind, all_data)
   combined <- add_cumulative_bp(combined)
