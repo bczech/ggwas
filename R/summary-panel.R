@@ -7,7 +7,8 @@
 #' @param chr,bp,p,snp Column name overrides.
 #' @param panels Character vector of panels to include. Options:
 #'   "manhattan", "qq", "top_hits", "density", "stats".
-#' @param n_top Number of top hits to display in the table.
+#' @param n_top Number of top hits to display in the table, one per locus
+#'   (the lowest p-value within 1 Mb, as in [top_hits()]).
 #' @param genome_wide Genome-wide significance threshold.
 #' @param suggestive Suggestive significance threshold.
 #' @param colors Two-color vector for Manhattan chromosome colors.
@@ -134,9 +135,18 @@ gwas_summary <- function(data,
 
 #' Build the formatted top-hits table
 #' @noRd
-.top_hits_table <- function(data, n_top) {
-  top <- data[.order_by_p(data), , drop = FALSE]
-  top <- utils::head(top, n_top)
+.top_hits_table <- function(data, n_top, window = 1e6) {
+  # one variant per locus; stops as soon as n_top loci are found
+  logp <- .neglog10p(data)
+  ord <- order(logp, decreasing = TRUE, na.last = NA)
+  picked <- integer(0)
+  for (i in ord) {
+    if (length(picked) >= n_top) break
+    near <- data$CHR[picked] == data$CHR[i] &
+      abs(data$BP[picked] - data$BP[i]) < window
+    if (!any(near, na.rm = TRUE)) picked <- c(picked, i)
+  }
+  top <- data[picked, , drop = FALSE]
   p_formatted <- .format_p(top$P, .neglog10p(top))
 
   display_cols <- intersect(c("SNP", "CHR", "BP", "P", "BETA"), names(top))
