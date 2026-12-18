@@ -102,7 +102,9 @@ multitrait_manhattan <- function(...,
   plt <- ggplot(combined, aes(x = .data$BP_CUM, y = .data$LOG10P,
                                color = .data$trait, shape = .data$trait)) +
     geom_point(size = point_size, alpha = alpha) +
-    scale_color_manual(values = colors, name = "Trait") +
+    # legend keys at the tiny Manhattan point size are hard to see
+    scale_color_manual(values = colors, name = "Trait",
+      guide = guide_legend(override.aes = list(size = 3, alpha = 1))) +
     ggplot2::scale_shape_manual(values = shapes, name = "Trait") +
     scale_x_continuous(
       breaks = chr_info$center,
