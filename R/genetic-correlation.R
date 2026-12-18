@@ -143,10 +143,12 @@ genetic_correlation <- function(rg_matrix,
       na.value = "white",
       name = expression(r[g])
     ) +
+    # set in the guide, not the theme, so the angle survives theme_nature() etc.
+    ggplot2::scale_x_discrete(guide = ggplot2::guide_axis(angle = 55)) +
     labs(x = NULL, y = NULL, title = title) +
     ggplot2::theme_minimal() +
     ggplot2::theme(
-      axis.text.x = element_text(angle = 55, hjust = 1, size = 7),
+      axis.text.x = element_text(size = 7),
       axis.text.y = element_text(size = 7),
       panel.grid = element_blank(),
       legend.position = "right"
