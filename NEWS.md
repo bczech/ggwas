@@ -17,6 +17,8 @@
   theme such as `theme_nature()` is added.
 * `phewas_plot()` keeps `category_label_angle` when a complete theme is
   added; the category names used to overlap.
+* The `effect_compare_plot()` legend lists only the classes that are drawn.
+  An unused "ns" used to appear without a key.
 
 # ggwas 0.99.15
 
