@@ -19,6 +19,8 @@
   added; the category names used to overlap.
 * The `effect_compare_plot()` legend lists only the classes that are drawn.
   An unused "ns" used to appear without a key.
+* `multitrait_manhattan()` legend keys are drawn at size 3 instead of the
+  point size, so the trait colours can be told apart.
 
 # ggwas 0.99.15
 
