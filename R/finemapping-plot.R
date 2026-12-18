@@ -18,7 +18,8 @@
 #' @param flank Flank size in bp.
 #' @param pip_min_size Minimum point size (for PIP ≈ 0).
 #' @param pip_max_size Maximum point size (for PIP ≈ 1).
-#' @param set_colors Colors for credible sets, interpolated when there are
+#' @param set_colors Colors for credible sets. Ten by default, one per set
+#'   for up to ten sets (SuSiE's default `L`); interpolated when there are
 #'   more sets than colors.
 #' @param nonsig_color Color for variants not in any credible set.
 #' @param show_pip_legend Show the PIP size legend.
@@ -47,7 +48,9 @@ finemapping_plot <- function(data,
                              pip_min_size = 0.3,
                              pip_max_size = 5,
                              set_colors = c("#E64B35", "#4DBBD5", "#00A087",
-                                            "#3C5488", "#F39B7F"),
+                                            "#3C5488", "#F39B7F", "#8491B4",
+                                            "#91D1C2", "#DC0000", "#7E6148",
+                                            "#B09C85"),
                              nonsig_color = "grey70",
                              show_pip_legend = TRUE,
                              label_pip_above = 0.5,

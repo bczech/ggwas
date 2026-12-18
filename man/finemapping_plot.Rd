@@ -17,7 +17,8 @@ finemapping_plot(
   flank = 5e+05,
   pip_min_size = 0.3,
   pip_max_size = 5,
-  set_colors = c("#E64B35", "#4DBBD5", "#00A087", "#3C5488", "#F39B7F"),
+  set_colors = c("#E64B35", "#4DBBD5", "#00A087", "#3C5488", "#F39B7F", "#8491B4",
+    "#91D1C2", "#DC0000", "#7E6148", "#B09C85"),
   nonsig_color = "grey70",
   show_pip_legend = TRUE,
   label_pip_above = 0.5,
@@ -47,7 +48,8 @@ or a string such as \code{"chr1:1000000-50000000"}. Not needed when
 
 \item{pip_max_size}{Maximum point size (for PIP ≈ 1).}
 
-\item{set_colors}{Colors for credible sets, interpolated when there are
+\item{set_colors}{Colors for credible sets. Ten by default, one per set
+for up to ten sets (SuSiE's default \code{L}); interpolated when there are
 more sets than colors.}
 
 \item{nonsig_color}{Color for variants not in any credible set.}
