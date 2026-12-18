@@ -385,8 +385,11 @@ intensity reflects the strongest signal in each bin.
 **When to use:** This works well as a supplementary overview figure. It
 shows genome-wide patterns that Manhattan plots can obscure through
 overplotting. Hot spots (bright tiles) across multiple chromosomes suggest
-polygenicity; a single intense cluster points to one major locus. It also
-handles 10M+ variant datasets without downsampling because it pre-aggregates.
+polygenicity; a single intense cluster points to one major locus. Each
+cell shows the smallest p-value in its bin by default; `summary_fun =
+"median"` shows the median and `summary_fun = "count_sig"` the number of
+variants below `threshold`. Only one value per bin is drawn, so the plot
+stays fast for 10M+ variants.
 
 ```{r heatmap}
 pvalue_heatmap(example_gwas, bin_size = 10e6, palette = "magma")
