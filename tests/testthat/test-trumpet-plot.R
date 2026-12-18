@@ -22,3 +22,15 @@ test_that("trumpet_plot power contours flare toward rare variants", {
   p <- trumpet_plot(df, n = 10000)
   expect_s3_class(p, "ggplot")
 })
+
+test_that("trumpet_plot power curves are evenly spaced on the log MAF axis", {
+  df <- data.frame(BETA = rnorm(200, 0, 0.1),
+                   AF = c(1e-5, runif(199, 0.01, 0.5)),
+                   P = runif(200))
+  p <- trumpet_plot(df, n = 10000)
+  curve <- p$layers[[2]]$data
+  curve <- curve[curve$power == curve$power[1], ]
+  steps <- diff(log10(curve$MAF))
+  expect_equal(range(curve$MAF), c(1e-5, 0.5))
+  expect_lt(max(steps) / min(steps), 1.001)
+})
