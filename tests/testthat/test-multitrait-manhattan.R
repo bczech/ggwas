@@ -65,3 +65,14 @@ test_that("multitrait_manhattan accepts traits with different columns", {
   expect_setequal(levels(plt$data$trait), c("A", "B"))
   expect_equal(nrow(plt$data), 120)
 })
+
+test_that("multitrait_manhattan draws legend keys larger than the points", {
+  df1 <- data.frame(CHR = rep(1:2, each = 30),
+    BP = rep(seq(1e6, 30e6, length.out = 30), 2),
+    P = runif(60), SNP = paste0("rs", 1:60))
+  plt <- multitrait_manhattan(A = df1, B = df1, point_size = 0.3)
+  keys <- ggplot2::get_guide_data(plt, "colour")
+  expect_equal(nrow(keys), 2)
+  key_aes <- plt$scales$get_scales("colour")$guide$params$override.aes
+  expect_equal(key_aes$size, 3)
+})
