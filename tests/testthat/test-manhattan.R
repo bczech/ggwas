@@ -71,3 +71,12 @@ test_that("single y_truncate compresses high points instead of dropping them", {
   plt <- manhattan_plot(df, y_truncate = 15)
   expect_true(all(c(20, 30, 40, 50) %in% round(plt$data$LOG10P)))
 })
+
+test_that("the y_truncate break mark only covers the axis line", {
+  df <- example_gwas
+  df$P[1] <- 1e-50
+  plt <- manhattan_plot(df, y_truncate = 15)
+  ann <- Filter(function(l) inherits(l$geom, "GeomCustomAnn"), plt$layers)
+  box <- ann[[1]]$geom_params$grob$children[[1]]
+  expect_lte(grid::convertWidth(box$width, "mm", valueOnly = TRUE), 2)
+})
