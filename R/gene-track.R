@@ -121,7 +121,8 @@ gene_track <- function(genes,
       max.overlaps = 30, box.padding = 0.2, force = 5
     ) +
     scale_x_continuous(limits = c(region_start / 1e6, region_end / 1e6)) +
-    scale_y_continuous(expand = ggplot2::expansion(mult = c(0.15, 0.4))) +
+    # no breaks, so a theme added later (e.g. with `&`) shows no row numbers
+    scale_y_continuous(breaks = NULL, expand = ggplot2::expansion(mult = c(0.15, 0.4))) +
     labs(x = NULL, y = NULL) +
     ggplot2::theme_void() +
     ggplot2::theme(
