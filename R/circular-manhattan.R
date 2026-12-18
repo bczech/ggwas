@@ -83,7 +83,13 @@ circular_manhattan <- function(data,
   data$LOG10P <- .neglog10p(data)
 
   if (downsample && nrow(data) > downsample_n) {
-    keep <- if ("SNP" %in% names(data)) data$SNP %in% c(highlight_snps, label_snps)
+    keep <- rep(FALSE, nrow(data))
+    if ("SNP" %in% names(data)) {
+      keep <- data$SNP %in% c(highlight_snps, label_snps)
+    }
+    if (!is.null(label_top_n)) {
+      keep[utils::head(.order_by_p(data), label_top_n)] <- TRUE
+    }
     data <- smart_downsample(data, y = data$LOG10P, keep = keep)
   }
   max_logp <- max(data$LOG10P, na.rm = TRUE) * 1.05
