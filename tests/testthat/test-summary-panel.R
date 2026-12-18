@@ -66,3 +66,16 @@ test_that("top-hits table keeps a real base-pair position", {
   expect_true("BP" %in% names(tab))
   expect_false(any(tab$BP == "NULL"))
 })
+
+test_that("top-hits table lists one variant per locus", {
+  df <- data.frame(
+    CHR = c(1, 1, 1, 2, 2, 3, 3),
+    BP = c(1e6, 1.1e6, 1.2e6, 5e6, 9e6, 2e6, 2e6 + 1),
+    P = c(1e-50, 1e-49, 1e-48, 1e-20, 1e-10, NA, 0.5),
+    SNP = paste0("rs", 1:7)
+  )
+  gd <- suppressWarnings(as_gwas_data(df))
+  tab <- .top_hits_table(gd, n_top = 4)
+  expect_equal(tab$SNP, c("rs1", "rs4", "rs5", "rs7"))
+  expect_equal(nrow(.top_hits_table(gd, n_top = 0)), 0)
+})
