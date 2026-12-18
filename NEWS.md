@@ -6,8 +6,9 @@
   GIANT height GWAS) no other variant was drawn. Points are now thinned on a
   2,000 by 1,000 grid in plot coordinates, one per cell, so only points
   hidden under drawn ones are skipped. The grid follows `y_truncate`,
-  `y_limit` and `y_metric = "beta_min"`, the top `label_top_n` SNPs are always kept, and
-  `qq_plot()` thins the same way instead of sampling at random.
+  `y_limit` and `y_metric = "beta_min"`. The top `label_top_n` SNPs and, in
+  `multitrait_manhattan()`, variants significant in two or more traits are
+  always kept. `qq_plot()` thins the same way instead of sampling at random.
 * `withr` is no longer a dependency.
 
 # ggwas 0.99.15
