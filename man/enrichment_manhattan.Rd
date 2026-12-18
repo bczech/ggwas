@@ -66,9 +66,11 @@ category. If NULL, colors are taken from \code{palette}.}
 
 \item{label_column}{Column to use for labels.}
 
-\item{downsample}{Enable smart downsampling.}
+\item{downsample}{Thin overlapping background points (see
+\code{\link[=manhattan_plot]{manhattan_plot()}}); annotated variants are always drawn.}
 
-\item{downsample_n}{Target number of background points.}
+\item{downsample_n}{Thin only when there are more than this many
+background points.}
 
 \item{title}{Plot title.}
 

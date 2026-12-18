@@ -22,8 +22,10 @@
 #' @param shared_color Color for shared significant SNPs.
 #' @param shared_size Size for shared significant SNPs.
 #' @param label_shared_n Label top N shared significant SNPs.
-#' @param downsample Enable smart downsampling per trait.
-#' @param downsample_n Target points per trait.
+#' @param downsample Thin overlapping points of each trait (see
+#'   [manhattan_plot()]).
+#' @param downsample_n Thin a trait only when it has more than this many
+#'   points.
 #' @param title Plot title.
 #' @return A ggplot object.
 #' @export
@@ -84,10 +86,10 @@ multitrait_manhattan <- function(...,
       d <- as_gwas_data(d, chr = chr, bp = bp, snp = snp, p = p)
     }
     d <- d[.drawable_p(d), , drop = FALSE]
-    if (downsample && nrow(d) > downsample_n) {
-      d <- smart_downsample(d, target_n = downsample_n)
-    }
     d$LOG10P <- .neglog10p(d)
+    if (downsample && nrow(d) > downsample_n) {
+      d <- smart_downsample(d, y = d$LOG10P)
+    }
     d$trait <- nm
     d
   })

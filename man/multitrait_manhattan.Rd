@@ -59,9 +59,11 @@ If NULL, all use shape 16 (circle).}
 
 \item{label_shared_n}{Label top N shared significant SNPs.}
 
-\item{downsample}{Enable smart downsampling per trait.}
+\item{downsample}{Thin overlapping points of each trait (see
+\code{\link[=manhattan_plot]{manhattan_plot()}}).}
 
-\item{downsample_n}{Target points per trait.}
+\item{downsample_n}{Thin a trait only when it has more than this many
+points.}
 
 \item{title}{Plot title.}
 }

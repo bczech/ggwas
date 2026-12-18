@@ -44,9 +44,11 @@ miami_plot(
 
 \item{top_title, bottom_title}{Y-axis titles for each panel.}
 
-\item{downsample}{Enable smart downsampling.}
+\item{downsample}{Thin overlapping points in each panel (see
+\code{\link[=manhattan_plot]{manhattan_plot()}}).}
 
-\item{downsample_n}{Target points per panel.}
+\item{downsample_n}{Thin a panel only when it has more than this many
+points.}
 
 \item{title}{Overall plot title.}
 }

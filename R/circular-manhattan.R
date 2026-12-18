@@ -22,8 +22,9 @@
 #' @param inner_radius Inner radius of the circle (proportion, 0-1).
 #' @param chr_gap_fraction Gap between chromosomes as fraction of total.
 #' @param ring_labels For multi-ring: labels for each ring.
-#' @param downsample Enable smart downsampling.
-#' @param downsample_n Target points after downsampling.
+#' @param downsample Thin overlapping points (see [manhattan_plot()]);
+#'   highlighted and labeled SNPs are always drawn.
+#' @param downsample_n Thin only when a ring has more than this many points.
 #' @param title Plot title.
 #' @return A ggplot object.
 #' @export
@@ -79,12 +80,12 @@ circular_manhattan <- function(data,
   }
   data <- data[.drawable_p(data), , drop = FALSE]
 
-  if (downsample && nrow(data) > downsample_n) {
-    data <- smart_downsample(data, target_n = downsample_n,
-                             keep_snps = c(highlight_snps, label_snps))
-  }
-
   data$LOG10P <- .neglog10p(data)
+
+  if (downsample && nrow(data) > downsample_n) {
+    keep <- if ("SNP" %in% names(data)) data$SNP %in% c(highlight_snps, label_snps)
+    data <- smart_downsample(data, y = data$LOG10P, keep = keep)
+  }
   max_logp <- max(data$LOG10P, na.rm = TRUE) * 1.05
 
   circ <- .compute_circular_coords(data, inner_radius, max_logp, chr_gap_fraction)
@@ -279,10 +280,10 @@ circular_manhattan <- function(data,
 
   for (r in seq_len(n_rings)) {
     d <- datasets[[r]]
-    if (downsample && nrow(d) > downsample_n) {
-      d <- smart_downsample(d, target_n = downsample_n)
-    }
     d$LOG10P <- .neglog10p(d)
+    if (downsample && nrow(d) > downsample_n) {
+      d <- smart_downsample(d, y = d$LOG10P)
+    }
     max_logp <- max(d$LOG10P, na.rm = TRUE) * 1.05
 
     ring_inner <- inner_radius + (r - 1) * ring_width + ring_gap

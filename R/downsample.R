@@ -1,68 +1,61 @@
-#' Smart downsampling for large GWAS datasets
+#' Thin overlapping points before plotting
 #'
-#' Reduces the number of points while preserving all visually important
-#' variants (significant and near-significant SNPs). Non-significant
-#' SNPs are binned and deduplicated.
+#' Splits the panel into a fine grid in plot coordinates (genome position by
+#' plotted value) and keeps one point per grid cell, the one with the largest
+#' value, plus every row in `keep`. A cell is much smaller than a plotted
+#' point, so each removed point lies under one that is drawn. A point alone in
+#' its cell is never removed, so no p-value cut-off is involved and the
+#' background of a Manhattan plot is drawn at its true density.
 #'
-#' @param data A data.frame with at least CHR, BP, P columns.
-#' @param target_n Target number of points after downsampling.
-#' @param p_keep Keep all variants with p < this threshold.
-#' @param keep_snps Character vector of SNP IDs to always keep.
-#' @param seed Random seed for reproducibility.
-#' @return Downsampled data.frame.
+#' @param data A data.frame with CHR and BP columns.
+#' @param y Plotted value of each row, -log10(p) by default.
+#' @param keep Row indices or a logical vector of rows to always keep.
+#' @param grid Number of cells along the x and y axes.
+#' @param y_lim Visible y range, when the axis does not span all values
+#'   (e.g. `y_limit`); the grid covers this range.
+#' @return The kept rows of `data`, in their original order.
 #' @noRd
 smart_downsample <- function(data,
-                             target_n = 200000,
-                             p_keep = 1e-3,
-                             keep_snps = NULL,
-                             seed = 42) {
-  n <- nrow(data)
-  if (n <= target_n) return(data)
+                             y = .neglog10p(data),
+                             keep = NULL,
+                             grid = c(2000, 1000),
+                             y_lim = NULL) {
+  chr_len <- tapply(as.numeric(data$BP), data$CHR, max, na.rm = TRUE)
+  offset <- c(0, cumsum(chr_len))[seq_along(chr_len)]
+  names(offset) <- names(chr_len)
+  x <- data$BP + offset[as.character(data$CHR)]
 
-  keep_idx <- which(data$P < p_keep)
-
-  if (!is.null(keep_snps) && "SNP" %in% names(data)) {
-    snp_idx <- which(data$SNP %in% keep_snps)
-    keep_idx <- unique(c(keep_idx, snp_idx))
+  idx <- .grid_thin(x, y, group = data$CHR, grid = grid, y_lim = y_lim)
+  if (!is.null(keep)) {
+    if (is.logical(keep)) keep <- which(keep)
+    idx <- sort(unique(c(idx, keep)))
   }
+  data[idx, , drop = FALSE]
+}
 
-  rest_idx <- setdiff(seq_len(n), keep_idx)
-  n_rest_target <- target_n - length(keep_idx)
-
-  if (n_rest_target <= 0 || length(rest_idx) == 0) {
-    return(data[keep_idx, , drop = FALSE])
-  }
-
-  rest <- data[rest_idx, , drop = FALSE]
-  logp <- .neglog10p(rest)
-
-  n_chr <- length(unique(rest$CHR))
-  genome_range <- max(data$BP, na.rm = TRUE)
-  bp_bin_size <- genome_range / (n_rest_target / n_chr)
-
-  logp_bin <- floor(logp * 2) / 2
-  bp_bin <- floor(rest$BP / bp_bin_size)
-
-  bin_key <- paste(rest$CHR, bp_bin, logp_bin, sep = "_")
-  unique_bins <- !duplicated(bin_key)
-  deduped_idx <- rest_idx[unique_bins]
-
-  if (length(deduped_idx) > n_rest_target) {
-    deduped_logp <- .neglog10p(data)[deduped_idx]
-    weights <- 1 + deduped_logp
-    # Weighted sampling without replacement via exponential keys
-    # (Efraimidis-Spirakis): each item gets key = rexp(1) / weight and the
-    # smallest keys are selected. This is O(n log n) and avoids the
-    # O(target * n) cost of sample(prob = ...) for large targets.
-    pick <- function() {
-      keys <- stats::rexp(length(deduped_idx)) / weights
-      deduped_idx[order(keys)[seq_len(n_rest_target)]]
-    }
-    sampled <- if (!is.null(seed)) withr::with_seed(seed, pick()) else pick()
-    final_idx <- sort(c(keep_idx, sampled))
-  } else {
-    final_idx <- sort(c(keep_idx, deduped_idx))
-  }
-
-  data[final_idx, , drop = FALSE]
+#' Indices of one point per grid cell (largest y wins)
+#'
+#' Rows with a non-finite x or y are always kept. `group` keeps points of
+#' different groups (e.g. chromosomes) out of a shared cell. `y_lim` sets the
+#' y range the grid covers; values outside it are binned with the same step.
+#' @noRd
+.grid_thin <- function(x, y, group = NULL, grid = c(2000, 1000), y_lim = NULL) {
+  ok <- which(is.finite(x) & is.finite(y))
+  if (length(ok) == 0) return(seq_along(x))
+  xs <- x[ok]
+  ys <- y[ok]
+  x_step <- diff(range(xs)) / grid[1]
+  if (is.null(y_lim)) y_lim <- range(ys)
+  y_step <- diff(y_lim) / grid[2]
+  if (x_step == 0) x_step <- 1
+  if (y_step == 0) y_step <- 1
+  xb <- floor((xs - min(xs)) / x_step)
+  yb <- floor((ys - y_lim[1]) / y_step)
+  # values outside y_lim fall outside 0..grid[2], so size the key on the data
+  yb <- yb - min(yb)
+  gb <- if (is.null(group)) 0 else match(group[ok], unique(group[ok]))
+  key <- (gb * (max(xb) + 1) + xb) * (max(yb) + 1) + yb
+  o <- order(ys, decreasing = TRUE)
+  first <- o[!duplicated(key[o])]
+  sort(c(ok[first], setdiff(seq_along(x), ok)))
 }
