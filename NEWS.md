@@ -29,6 +29,8 @@
 * The top panels of `coloc_plot()` and `miami_plot()` keep their x labels
   hidden when a complete theme is added with `&`; they used to repeat the
   labels of the bottom panel.
+* `gene_track()` places the gene names with a fixed seed, so a locus plot
+  looks the same every time it is drawn.
 * Manhattan and other genome-wide plots are built faster: `theme_gwas()`
   reuses its theme, chromosome labels are converted once per chromosome,
   and `manhattan_plot()` copies rows only when it drops some. The plots
