@@ -10,17 +10,25 @@
 #' data(example_gwas)
 #' manhattan_plot(example_gwas) + theme_gwas()
 theme_gwas <- function(base_size = 11, base_family = "") {
-  ggplot2::theme_minimal(base_size = base_size, base_family = base_family) +
-    ggplot2::theme(
-      panel.grid.major.x = element_blank(),
-      panel.grid.minor = element_blank(),
-      axis.line.y = element_line(colour = "grey30", linewidth = 0.3),
-      axis.ticks.y = element_line(colour = "grey30", linewidth = 0.3),
-      axis.text.x = element_text(size = base_size * 0.6, vjust = 0.5),
-      plot.title = element_text(face = "bold", size = base_size * 1.2),
-      legend.position = "none"
-    )
+  # every plot calls this, and building a complete theme takes about 15 ms
+  key <- paste(base_size, base_family, sep = "\r")
+  if (is.null(.theme_cache[[key]])) {
+    .theme_cache[[key]] <- ggplot2::theme_minimal(base_size = base_size,
+                                                  base_family = base_family) +
+      ggplot2::theme(
+        panel.grid.major.x = element_blank(),
+        panel.grid.minor = element_blank(),
+        axis.line.y = element_line(colour = "grey30", linewidth = 0.3),
+        axis.ticks.y = element_line(colour = "grey30", linewidth = 0.3),
+        axis.text.x = element_text(size = base_size * 0.6, vjust = 0.5),
+        plot.title = element_text(face = "bold", size = base_size * 1.2),
+        legend.position = "none"
+      )
+  }
+  .theme_cache[[key]]
 }
+
+.theme_cache <- new.env(parent = emptyenv())
 
 #' Chromosome color scale
 #'
