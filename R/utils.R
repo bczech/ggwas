@@ -98,14 +98,16 @@ detect_columns <- function(header) {
 #' Parse chromosome to integer
 #' @noRd
 chr_to_int <- function(x) {
-  x <- as.character(x)
-  x <- sub("^chr", "", x, ignore.case = TRUE)
-  x <- sub("^0+(\\d)", "\\1", x)
+  # a GWAS has millions of rows but few chromosomes, so convert each label once
+  u <- unique(x)
+  lab <- as.character(u)
+  lab <- sub("^chr", "", lab, ignore.case = TRUE)
+  lab <- sub("^0+(\\d)", "\\1", lab)
   sex_map <- getOption("ggwas.sex_chr_map", default = .default_sex_chr_map)
   for (label in names(sex_map)) {
-    x[x == label] <- as.character(sex_map[[label]])
+    lab[lab == label] <- as.character(sex_map[[label]])
   }
-  as.integer(x)
+  as.integer(lab)[match(x, u)]
 }
 
 #' Convert integer chromosome back to label
