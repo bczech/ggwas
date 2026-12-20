@@ -26,6 +26,9 @@
   strongest locus.
 * `coloc_plot()` with `lead_snp` and `flank` shows the same window in both
   panels. The top panel used the default 500 kb flank.
+* The top panels of `coloc_plot()` and `miami_plot()` keep their x labels
+  hidden when a complete theme is added with `&`; they used to repeat the
+  labels of the bottom panel.
 
 # ggwas 0.99.15
 
