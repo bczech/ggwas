@@ -71,7 +71,9 @@ miami_plot <- function(top, bottom,
     chr_max = chr_max
   ) +
     labs(x = NULL, y = top_title %||% expression(-log[10](italic(p)))) +
-    ggplot2::theme(axis.text.x = element_blank())
+    # hidden through the guide, so a theme added later with & keeps them hidden
+    ggplot2::guides(x = ggplot2::guide_axis(theme = ggplot2::theme(
+      axis.text.x.bottom = element_blank())))
 
   p_bottom <- .manhattan_plot(
     bottom,

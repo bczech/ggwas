@@ -61,8 +61,9 @@ coloc_plot <- function(gwas1,
                       flank = flank, point_size = point_size) +
     labs(y = expression(-log[10](italic(p))),
          title = top_title, x = NULL) +
-    ggplot2::theme(axis.text.x = element_blank(),
-                   axis.ticks.x = element_blank())
+    # hidden through the guide, so a theme added later with & keeps them hidden
+    ggplot2::guides(x = ggplot2::guide_axis(theme = ggplot2::theme(
+      axis.text.x.bottom = element_blank(), axis.ticks.x.bottom = element_blank())))
 
   p_bottom <- locus_plot(gwas2, region = region,
                          ld = ld, ld_colors = ld_colors,
