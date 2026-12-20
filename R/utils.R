@@ -261,8 +261,7 @@ add_cumulative_bp <- function(data, chr_max = NULL) {
     center = cumstart + as.numeric(max_bp) / 2
   )
 
-  cumstart_vec <- stats::setNames(cumstart, chrs)
-  data$BP_CUM <- data$BP + cumstart_vec[as.character(chr_f)]
+  data$BP_CUM <- data$BP + cumstart[match(chr_f, chrs)]
 
   attr(data, "chr_info") <- chr_lengths
   data
