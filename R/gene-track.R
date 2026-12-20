@@ -118,7 +118,9 @@ gene_track <- function(genes,
       size = label_size, fontface = "italic", color = "grey20",
       direction = "x", nudge_y = 0.15,
       min.segment.length = 0, segment.color = "grey70", segment.size = 0.3,
-      max.overlaps = 30, box.padding = 0.2, force = 5, seed = 42
+      max.overlaps = 30, box.padding = 0.2, force = 5, seed = 42,
+      # labels move only to avoid each other, not to leave their own gene
+      point.size = NA
     ) +
     scale_x_continuous(limits = c(region_start / 1e6, region_end / 1e6)) +
     # no breaks, so a theme added later (e.g. with `&`) shows no row numbers
