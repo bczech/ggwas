@@ -80,3 +80,11 @@ test_that("the y_truncate break mark only covers the axis line", {
   box <- ann[[1]]$geom_params$grob$children[[1]]
   expect_lte(grid::convertWidth(box$width, "mm", valueOnly = TRUE), 2)
 })
+
+test_that("manhattan_plot drops only variants without a drawable p-value", {
+  df <- example_gwas[1:100, ]
+  expect_equal(nrow(manhattan_plot(df)$data), 100)
+  df$P[c(3, 7)] <- NA
+  plt <- suppressMessages(suppressWarnings(manhattan_plot(df)))
+  expect_equal(nrow(plt$data), 98)
+})
