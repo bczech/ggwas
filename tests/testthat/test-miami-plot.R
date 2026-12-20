@@ -34,3 +34,12 @@ test_that("miami_plot puts a variant at the same x in both panels", {
   expect_true("GeomTextRepel" %in% geoms)
   expect_equal(sum(geoms == "GeomPoint"), 2)
 })
+
+test_that("miami_plot top panel keeps its x labels hidden under a theme added with &", {
+  g <- data.frame(CHR = rep(1:2, each = 50), BP = rep(seq(1e6, 50e6, by = 1e6), 2),
+                  P = runif(100), SNP = paste0("rs", 1:100))
+  plt <- miami_plot(g, g) & theme_nature()
+  gt <- ggplot2::ggplotGrob(plt[[1]])
+  axis <- gt$grobs[[which(gt$layout$name == "axis-b")]]$children$axis
+  expect_false(any(vapply(axis$grobs, inherits, logical(1), what = "titleGrob")))
+})

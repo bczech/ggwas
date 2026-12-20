@@ -44,3 +44,12 @@ test_that("coloc_plot panels share the window set by lead_snp and flank", {
   expect_equal(x_top, x_bottom)
   expect_lt(diff(x_top), 0.5)
 })
+
+test_that("coloc_plot top panel keeps its x labels hidden under a theme added with &", {
+  g <- data.frame(CHR = 1, BP = seq(1e6, 2e6, by = 5000), P = runif(201))
+  g$SNP <- paste0("rs", seq_len(nrow(g)))
+  plt <- coloc_plot(g, g, region = "1:1000000-2000000") & theme_nature()
+  gt <- ggplot2::ggplotGrob(plt[[1]])
+  axis <- gt$grobs[[which(gt$layout$name == "axis-b")]]$children$axis
+  expect_false(any(vapply(axis$grobs, inherits, logical(1), what = "titleGrob")))
+})
