@@ -166,7 +166,11 @@ manhattan_plot <- function(data,
     data <- as_gwas_data(data, chr = chr, bp = bp, snp = snp, p = p)
   }
 
-  data <- data[.drawable_p(data), , drop = FALSE]
+  # copying every row is slow for large data, so subset only when needed
+  drawable <- .drawable_p(data)
+  if (!all(drawable)) {
+    data <- data[drawable, , drop = FALSE]
+  }
 
   if (!is.null(chromosomes)) {
     data <- data[data$CHR %in% chromosomes, , drop = FALSE]
