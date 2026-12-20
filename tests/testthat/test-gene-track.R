@@ -30,6 +30,22 @@ test_that("gene_track matches seqlevels with or without the chr prefix", {
   expect_equal(track_genes(p), c("GeneA", "GeneB", "GeneC"))
 })
 
+test_that("gene_track places the gene labels the same way on every draw", {
+  skip_if_not(capabilities("png"))
+  starts <- seq(1e6, 1.29e6, by = 1e4)
+  genes <- GenomicRanges::GRanges(sprintf("chr1:%d-%d:+", starts, starts + 2e4),
+    gene_name = sprintf("GENE%02d", seq_along(starts)))
+  p <- gene_track(genes, "chr1:990000-1320000")
+  draw <- function() {
+    f <- tempfile(fileext = ".png")
+    grDevices::png(f, width = 600, height = 200)
+    print(p)
+    grDevices::dev.off()
+    unname(tools::md5sum(f))
+  }
+  expect_identical(draw(), draw())
+})
+
 test_that("gene_track handles an empty region", {
   p <- gene_track(make_genes(), "chr3:1-10000000")
   expect_s3_class(p, "gg")
