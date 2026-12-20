@@ -46,6 +46,12 @@ test_that("gene_track places the gene labels the same way on every draw", {
   expect_identical(draw(), draw())
 })
 
+test_that("gene_track labels move only to avoid other labels", {
+  p <- gene_track(make_genes(), region = "chr1:1-10000000")
+  layer <- Filter(function(l) inherits(l$geom, "GeomTextRepel"), p$layers)[[1]]
+  expect_true(is.na(layer$aes_params$point.size))
+})
+
 test_that("gene_track handles an empty region", {
   p <- gene_track(make_genes(), "chr3:1-10000000")
   expect_s3_class(p, "gg")
