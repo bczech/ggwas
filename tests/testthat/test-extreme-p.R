@@ -117,3 +117,18 @@ test_that(".as_number turns non-numbers into NA without a warning", {
   expect_equal(out, c(1.5, 2e-3, NA, NA, NA, -1, Inf, 1, 0.5))
   expect_equal(.as_number(factor(c("0.1", "x"))), c(0.1, NA))
 })
+
+test_that("read_regenie ranks LOG10P values beyond the double range correctly", {
+  f <- tempfile(fileext = ".regenie")
+  writeLines(c(
+    "CHROM GENPOS ID ALLELE0 ALLELE1 A1FREQ N TEST BETA SE CHISQ LOG10P EXTRA",
+    "1 1000 rsA G A 0.2 1000 ADD 0.5 0.01 1600 350 NA",
+    "1 9000000 rsB A G 0.3 1000 ADD 0.6 0.01 2300 500 NA",
+    "2 5000 rsC T C 0.4 1000 ADD 0.01 0.02 0.25 0.2 NA"
+  ), f)
+  gd <- read_regenie(f)
+  expect_equal(gd$SNP[.order_by_p(gd)][1:2], c("rsB", "rsA"))
+  expect_equal(top_hits(gd, n = 1)$SNP, "rsB")
+  plt <- manhattan_plot(gd, label_top_n = 1)
+  expect_equal(max(plt$data$LOG10P), 500)
+})
