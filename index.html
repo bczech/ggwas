@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="index.html">ggwas</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.15</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.16</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -73,7 +73,7 @@
 <li>
 <strong>Effect-size confidence</strong> mode showing |beta| - 2*SE instead of p-values (<code>y_metric = "beta_min"</code>)</li>
 <li>
-<strong>Smart downsampling</strong> for 10M+ variant datasets</li>
+<strong>Overlap thinning</strong> that keeps the plot unchanged for 10M+ variant datasets</li>
 <li>
 <strong>Journal themes</strong> (Nature, Science, Cell, PLOS) and 14 color palettes</li>
 <li>
@@ -640,9 +640,10 @@
 <div class="section level2">
 <h2 id="performance">Performance<a class="anchor" aria-label="anchor" href="#performance"></a>
 </h2>
-<p>Smart downsampling keeps every significant variant and spatially bins the denser background, capping the number of plotted points. Render time therefore stays roughly flat as datasets grow.</p>
+<p>For large inputs the Manhattan plot draws one point per cell of a fine grid (2,000 by 1,000 cells over the panel) and skips the points hidden under it. Highlighted and labeled SNPs are always drawn, and no p-value cut-off is involved, so the plot looks the same as with every point drawn.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/manhattan_plot.html">manhattan_plot</a></span><span class="op">(</span><span class="va">large_gwas</span><span class="op">)</span>  <span class="co"># 10M SNPs, auto-downsampled to ~200k points</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="reference/manhattan_plot.html">manhattan_plot</a></span><span class="op">(</span><span class="va">large_gwas</span><span class="op">)</span>                     <span class="co"># thins above 200,000 points</span></span>
+<span><span class="fu"><a href="reference/manhattan_plot.html">manhattan_plot</a></span><span class="op">(</span><span class="va">large_gwas</span>, downsample <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span> <span class="co"># draws every point</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="documentation">Documentation<a class="anchor" aria-label="anchor" href="#documentation"></a>

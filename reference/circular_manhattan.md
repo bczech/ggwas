@@ -103,11 +103,13 @@ circular_manhattan(
 
 - downsample:
 
-  Enable smart downsampling.
+  Thin overlapping points (see
+  [`manhattan_plot()`](https://bczech.github.io/ggwas/reference/manhattan_plot.md));
+  highlighted and labeled SNPs are always drawn.
 
 - downsample_n:
 
-  Target points after downsampling.
+  Thin only when a ring has more than this many points.
 
 - title:
 

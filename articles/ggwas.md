@@ -27,8 +27,8 @@ multi-panel figures.
 2.  **Publication-ready defaults**: sensible colors, proper axis
     formatting, and built-in journal themes so plots look good without
     tweaking.
-3.  **Performance at scale**: smart downsampling handles 10M+ variant
-    datasets without manual intervention.
+3.  **Performance at scale**: points hidden under others are skipped, so
+    10M+ variant datasets plot quickly and look the same.
 
 The package reads output from PLINK, REGENIE, GCTA, GEMMA, and any
 generic tab-separated file. Plot functions return ggplot objects, so you
@@ -1188,17 +1188,21 @@ Available presets: `"publication"`, `"presentation"`, `"poster"`,
 ## Performance
 
 For large datasets (common in imputed GWAS with 10-40M variants), ggwas
-applies smart downsampling by default. The algorithm preserves all
-significant and near-significant variants while spatially binning the
-dense cloud of non-significant points. The resulting plot is visually
-indistinguishable from plotting all points, but renders in seconds
-rather than minutes:
+thins overlapping points by default. The panel is split into a grid of
+2,000 by 1,000 cells, in plot coordinates, and only the most significant
+variant in each cell is drawn; highlighted and labeled SNPs are always
+drawn. A cell is much smaller than a point, so the removed points are
+the ones hidden under drawn points. Isolated points are never removed
+and no p-value cut-off is used, so the background keeps its true
+density. The grid follows the y-axis, including a broken axis from
+`y_truncate`, and thinning starts only above `downsample_n` points
+(200,000 by default):
 
 ``` r
 
-manhattan_plot(large_gwas)                        # auto (target: 200k points)
-manhattan_plot(large_gwas, downsample = FALSE)    # all points (slow)
-manhattan_plot(large_gwas, downsample_n = 500000) # custom target
+manhattan_plot(large_gwas)                        # thins above 200,000 points
+manhattan_plot(large_gwas, downsample = FALSE)    # draws every point (slow)
+manhattan_plot(large_gwas, downsample_n = 500000) # thins above 500,000 points
 ```
 
 ## Multi-panel figures
@@ -1299,7 +1303,7 @@ sessionInfo()
 #> [13] BiocGenerics_0.58.1                     
 #> [14] generics_0.1.4                          
 #> [15] ggplot2_4.0.5                           
-#> [16] ggwas_0.99.15                           
+#> [16] ggwas_0.99.16                           
 #> [17] BiocStyle_2.40.0                        
 #> 
 #> loaded via a namespace (and not attached):

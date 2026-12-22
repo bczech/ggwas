@@ -11,7 +11,7 @@ Supports multiple rings for multi-trait comparison."><meta property="og:image" c
 
     <a class="navbar-brand me-2" href="../index.html">ggwas</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.15</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.16</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -142,11 +142,12 @@ palette name from <code><a href="gwas_palette.html">gwas_palette()</a></code>.</
 
 
 <dt id="arg-downsample">downsample<a class="anchor" aria-label="anchor" href="#arg-downsample"></a></dt>
-<dd><p>Enable smart downsampling.</p></dd>
+<dd><p>Thin overlapping points (see <code><a href="manhattan_plot.html">manhattan_plot()</a></code>);
+highlighted and labeled SNPs are always drawn.</p></dd>
 
 
 <dt id="arg-downsample-n">downsample_n<a class="anchor" aria-label="anchor" href="#arg-downsample-n"></a></dt>
-<dd><p>Target points after downsampling.</p></dd>
+<dd><p>Thin only when a ring has more than this many points.</p></dd>
 
 
 <dt id="arg-title">title<a class="anchor" aria-label="anchor" href="#arg-title"></a></dt>

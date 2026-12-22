@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggwas</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.15</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.16</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -95,8 +95,9 @@ including views not found in other GWAS plotting packages.</li>
 axis formatting, and built-in journal themes so plots look good without
 tweaking.</li>
 <li>
-<strong>Performance at scale</strong>: smart downsampling handles
-10M+ variant datasets without manual intervention.</li>
+<strong>Performance at scale</strong>: points hidden under others
+are skipped, so 10M+ variant datasets plot quickly and look the
+same.</li>
 </ol>
 <p>The package reads output from PLINK, REGENIE, GCTA, GEMMA, and any
 generic tab-separated file. Plot functions return ggplot objects, so you
@@ -1115,15 +1116,19 @@ between exploratory analysis and publication-ready output:</p>
 <h2 id="performance">Performance<a class="anchor" aria-label="anchor" href="#performance"></a>
 </h2>
 <p>For large datasets (common in imputed GWAS with 10-40M variants),
-ggwas applies smart downsampling by default. The algorithm preserves all
-significant and near-significant variants while spatially binning the
-dense cloud of non-significant points. The resulting plot is visually
-indistinguishable from plotting all points, but renders in seconds
-rather than minutes:</p>
+ggwas thins overlapping points by default. The panel is split into a
+grid of 2,000 by 1,000 cells, in plot coordinates, and only the most
+significant variant in each cell is drawn; highlighted and labeled SNPs
+are always drawn. A cell is much smaller than a point, so the removed
+points are the ones hidden under drawn points. Isolated points are never
+removed and no p-value cut-off is used, so the background keeps its true
+density. The grid follows the y-axis, including a broken axis from
+<code>y_truncate</code>, and thinning starts only above
+<code>downsample_n</code> points (200,000 by default):</p>
 <div class="sourceCode" id="cb57"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/manhattan_plot.html">manhattan_plot</a></span><span class="op">(</span><span class="va">large_gwas</span><span class="op">)</span>                        <span class="co"># auto (target: 200k points)</span></span>
-<span><span class="fu"><a href="../reference/manhattan_plot.html">manhattan_plot</a></span><span class="op">(</span><span class="va">large_gwas</span>, downsample <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>    <span class="co"># all points (slow)</span></span>
-<span><span class="fu"><a href="../reference/manhattan_plot.html">manhattan_plot</a></span><span class="op">(</span><span class="va">large_gwas</span>, downsample_n <span class="op">=</span> <span class="fl">500000</span><span class="op">)</span> <span class="co"># custom target</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/manhattan_plot.html">manhattan_plot</a></span><span class="op">(</span><span class="va">large_gwas</span><span class="op">)</span>                        <span class="co"># thins above 200,000 points</span></span>
+<span><span class="fu"><a href="../reference/manhattan_plot.html">manhattan_plot</a></span><span class="op">(</span><span class="va">large_gwas</span>, downsample <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>    <span class="co"># draws every point (slow)</span></span>
+<span><span class="fu"><a href="../reference/manhattan_plot.html">manhattan_plot</a></span><span class="op">(</span><span class="va">large_gwas</span>, downsample_n <span class="op">=</span> <span class="fl">500000</span><span class="op">)</span> <span class="co"># thins above 500,000 points</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="multi-panel-figures">Multi-panel figures<a class="anchor" aria-label="anchor" href="#multi-panel-figures"></a>
@@ -1212,7 +1217,7 @@ requirements:</p>
 <span><span class="co">#&gt; [13] BiocGenerics_0.58.1                     </span></span>
 <span><span class="co">#&gt; [14] generics_0.1.4                          </span></span>
 <span><span class="co">#&gt; [15] ggplot2_4.0.5                           </span></span>
-<span><span class="co">#&gt; [16] ggwas_0.99.15                           </span></span>
+<span><span class="co">#&gt; [16] ggwas_0.99.16                           </span></span>
 <span><span class="co">#&gt; [17] BiocStyle_2.40.0                        </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>

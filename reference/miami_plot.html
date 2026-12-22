@@ -11,7 +11,7 @@ panel shows another study with -log10(p) going down."><meta property="og:image" 
 
     <a class="navbar-brand me-2" href="../index.html">ggwas</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.15</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.16</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -108,11 +108,13 @@ panel shows another study with -log10(p) going down.</p>
 
 
 <dt id="arg-downsample">downsample<a class="anchor" aria-label="anchor" href="#arg-downsample"></a></dt>
-<dd><p>Enable smart downsampling.</p></dd>
+<dd><p>Thin overlapping points in each panel (see
+<code><a href="manhattan_plot.html">manhattan_plot()</a></code>).</p></dd>
 
 
 <dt id="arg-downsample-n">downsample_n<a class="anchor" aria-label="anchor" href="#arg-downsample-n"></a></dt>
-<dd><p>Target points per panel.</p></dd>
+<dd><p>Thin a panel only when it has more than this many
+points.</p></dd>
 
 
 <dt id="arg-title">title<a class="anchor" aria-label="anchor" href="#arg-title"></a></dt>

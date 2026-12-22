@@ -105,11 +105,13 @@ enrichment_manhattan(
 
 - downsample:
 
-  Enable smart downsampling.
+  Thin overlapping background points (see
+  [`manhattan_plot()`](https://bczech.github.io/ggwas/reference/manhattan_plot.md));
+  annotated variants are always drawn.
 
 - downsample_n:
 
-  Target number of background points.
+  Thin only when there are more than this many background points.
 
 - title:
 

@@ -77,11 +77,13 @@ qq_plot(
 
 - downsample:
 
-  Enable downsampling of dense lower-left region.
+  Thin overlapping points: one point is drawn per cell of a 2,000 by
+  1,000 grid, which only removes points hidden under others in the dense
+  lower-left region.
 
 - downsample_n:
 
-  Target number of points.
+  Thin only when there are more than this many points.
 
 - title:
 

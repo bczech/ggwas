@@ -13,7 +13,7 @@ with functional genomics."><meta property="og:image" content="https://bczech.git
 
     <a class="navbar-brand me-2" href="../index.html">ggwas</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.15</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.16</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -145,11 +145,13 @@ category. If NULL, colors are taken from <code>palette</code>.</p></dd>
 
 
 <dt id="arg-downsample">downsample<a class="anchor" aria-label="anchor" href="#arg-downsample"></a></dt>
-<dd><p>Enable smart downsampling.</p></dd>
+<dd><p>Thin overlapping background points (see
+<code><a href="manhattan_plot.html">manhattan_plot()</a></code>); annotated variants are always drawn.</p></dd>
 
 
 <dt id="arg-downsample-n">downsample_n<a class="anchor" aria-label="anchor" href="#arg-downsample-n"></a></dt>
-<dd><p>Target number of background points.</p></dd>
+<dd><p>Thin only when there are more than this many
+background points.</p></dd>
 
 
 <dt id="arg-title">title<a class="anchor" aria-label="anchor" href="#arg-title"></a></dt>

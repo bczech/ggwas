@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggwas</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.15</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.16</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,6 +32,12 @@
       <small>Source: <a href="https://github.com/bczech/ggwas/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.99.16" id="ggwas-09916">ggwas 0.99.16<a class="anchor" aria-label="anchor" href="#ggwas-09916"></a></h2>
+<ul><li>Downsampling no longer drops the background. It used to keep every variant with p &lt; 0.001 and fill the rest of <code>downsample_n</code> with others, so when more than <code>downsample_n</code> variants had p &lt; 0.001 (e.g. 260,000 in the GIANT height GWAS) no other variant was drawn. Points are now thinned on a 2,000 by 1,000 grid in plot coordinates, one per cell, so only points hidden under drawn ones are skipped. The grid follows <code>y_truncate</code>, <code>y_limit</code> and <code>y_metric = "beta_min"</code>. The top <code>label_top_n</code> SNPs and, in <code><a href="../reference/multitrait_manhattan.html">multitrait_manhattan()</a></code>, variants significant in two or more traits are always kept. <code><a href="../reference/qq_plot.html">qq_plot()</a></code> thins the same way instead of sampling at random.</li>
+<li>
+<code>withr</code> is no longer a dependency.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.99.15" id="ggwas-09915">ggwas 0.99.15<a class="anchor" aria-label="anchor" href="#ggwas-09915"></a></h2>
 <ul><li>

@@ -19,7 +19,8 @@ figures.
   (`y_truncate`)
 - **Effect-size confidence** mode showing \|beta\| - 2\*SE instead of
   p-values (`y_metric = "beta_min"`)
-- **Smart downsampling** for 10M+ variant datasets
+- **Overlap thinning** that keeps the plot unchanged for 10M+ variant
+  datasets
 - **Journal themes** (Nature, Science, Cell, PLOS) and 14 color palettes
 - **Gene annotation** with automatic nearest-gene mapping
 - **Auto-detects** column names from PLINK, REGENIE, GCTA, GEMMA, and
@@ -261,13 +262,16 @@ manhattan_plot(gwas, colors = gwas_palette("nature"))
 
 ## Performance
 
-Smart downsampling keeps every significant variant and spatially bins
-the denser background, capping the number of plotted points. Render time
-therefore stays roughly flat as datasets grow.
+For large inputs the Manhattan plot draws one point per cell of a fine
+grid (2,000 by 1,000 cells over the panel) and skips the points hidden
+under it. Highlighted and labeled SNPs are always drawn, and no p-value
+cut-off is involved, so the plot looks the same as with every point
+drawn.
 
 ``` r
 
-manhattan_plot(large_gwas)  # 10M SNPs, auto-downsampled to ~200k points
+manhattan_plot(large_gwas)                     # thins above 200,000 points
+manhattan_plot(large_gwas, downsample = FALSE) # draws every point
 ```
 
 ## Documentation

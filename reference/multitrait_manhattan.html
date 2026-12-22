@@ -13,7 +13,7 @@ trait-specific loci (pleiotropy)."><meta property="og:image" content="https://bc
 
     <a class="navbar-brand me-2" href="../index.html">ggwas</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.15</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.16</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -136,11 +136,13 @@ If NULL, all use shape 16 (circle).</p></dd>
 
 
 <dt id="arg-downsample">downsample<a class="anchor" aria-label="anchor" href="#arg-downsample"></a></dt>
-<dd><p>Enable smart downsampling per trait.</p></dd>
+<dd><p>Thin overlapping points of each trait (see
+<code><a href="manhattan_plot.html">manhattan_plot()</a></code>).</p></dd>
 
 
 <dt id="arg-downsample-n">downsample_n<a class="anchor" aria-label="anchor" href="#arg-downsample-n"></a></dt>
-<dd><p>Target points per trait.</p></dd>
+<dd><p>Thin a trait only when it has more than this many
+points.</p></dd>
 
 
 <dt id="arg-title">title<a class="anchor" aria-label="anchor" href="#arg-title"></a></dt>

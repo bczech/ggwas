@@ -95,11 +95,12 @@ multitrait_manhattan(
 
 - downsample:
 
-  Enable smart downsampling per trait.
+  Thin overlapping points of each trait (see
+  [`manhattan_plot()`](https://bczech.github.io/ggwas/reference/manhattan_plot.md)).
 
 - downsample_n:
 
-  Target points per trait.
+  Thin a trait only when it has more than this many points.
 
 - title:
 

@@ -69,11 +69,12 @@ miami_plot(
 
 - downsample:
 
-  Enable smart downsampling.
+  Thin overlapping points in each panel (see
+  [`manhattan_plot()`](https://bczech.github.io/ggwas/reference/manhattan_plot.md)).
 
 - downsample_n:
 
-  Target points per panel.
+  Thin a panel only when it has more than this many points.
 
 - title:
 
