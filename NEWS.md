@@ -1,3 +1,43 @@
+# ggwas 0.99.17
+
+* The break mark of `y_truncate` no longer hides points near the left edge
+  of the panel; its white box now covers only the axis line.
+* `gene_track()` keeps its row numbers hidden when a complete theme is
+  added, e.g. `locus_plot(genes = ) & theme_nature()`.
+* `finemapping_plot()` has ten default credible-set colours instead of five,
+  so up to ten sets no longer get interpolated, look-alike colours.
+* `locus_plot()` draws variants missing from `ld` in grey ("no r2"). They
+  used to get r2 = 0 and the colour of the lowest LD bin.
+* `multitrait_manhattan()` accepts traits with different optional columns,
+  e.g. one with allele frequencies and one without. It used to stop.
+* `trumpet_plot()` power curves are smooth at low allele frequencies. They
+  were computed on a linear MAF grid and showed a kink on the log axis.
+* `genetic_correlation()` without the diagonal no longer draws an empty
+  first row and last column, and its x labels stay rotated when a complete
+  theme such as `theme_nature()` is added.
+* `phewas_plot()` keeps `category_label_angle` when a complete theme is
+  added; the category names used to overlap.
+* The `effect_compare_plot()` legend lists only the classes that are drawn.
+  An unused "ns" used to appear without a key.
+* `multitrait_manhattan()` legend keys are drawn at size 3 instead of the
+  point size, so the trait colours can be told apart.
+* The `gwas_summary()` top-hits table lists one variant per locus (lowest
+  p within 1 Mb), as `top_hits()` does. It used to repeat variants of the
+  strongest locus.
+* `coloc_plot()` with `lead_snp` and `flank` shows the same window in both
+  panels. The top panel used the default 500 kb flank.
+* The top panels of `coloc_plot()` and `miami_plot()` keep their x labels
+  hidden when a complete theme is added with `&`; they used to repeat the
+  labels of the bottom panel.
+* `gene_track()` keeps each gene name over its gene unless it would overlap
+  another name, and places the names with a fixed seed, so a locus plot
+  looks the same every time it is drawn. Names used to move to a random
+  side and could end up on top of a neighbour.
+* Manhattan and other genome-wide plots are built faster: `theme_gwas()`
+  reuses its theme, chromosome labels are converted once per chromosome,
+  and `manhattan_plot()` copies rows only when it drops some. The plots
+  themselves are unchanged.
+
 # ggwas 0.99.16
 
 * Downsampling no longer drops the background. It used to keep every

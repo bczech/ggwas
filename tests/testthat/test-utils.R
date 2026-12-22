@@ -70,3 +70,17 @@ test_that("set_sex_chr_map(NULL) really disables the mapping", {
   expect_equal(int_to_chr(23L), "23")
   expect_error(set_sex_chr_map("X"), "Seqinfo")
 })
+
+test_that("chr_to_int converts repeated and factor labels element by element", {
+  x <- c("chr2", "X", "chr2", "01", NA, "chrMT", "X")
+  expected <- c(2L, 23L, 2L, 1L, NA, 26L, 23L)
+  expect_equal(chr_to_int(x), expected)
+  expect_equal(chr_to_int(factor(x)), expected)
+  expect_equal(chr_to_int(c(3, 1, 3)), c(3L, 1L, 3L))
+})
+
+test_that("add_cumulative_bp offsets each variant by the start of its chromosome", {
+  df <- data.frame(CHR = c(2L, 1L, 2L, 1L), BP = c(10, 100, 50, 20))
+  # chromosome 2 starts after chromosome 1 (100 bp) and a 5% gap
+  expect_equal(add_cumulative_bp(df)$BP_CUM, c(115, 100, 155, 20))
+})

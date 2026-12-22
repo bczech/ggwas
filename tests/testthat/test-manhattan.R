@@ -104,3 +104,20 @@ test_that(".truncate_y maps values onto the broken axis", {
   expect_true(is.na(gap[2]))
   expect_equal(gap[3], 10 + 0.375 + 10 / 80 * 2.125)
 })
+
+test_that("the y_truncate break mark only covers the axis line", {
+  df <- example_gwas
+  df$P[1] <- 1e-50
+  plt <- manhattan_plot(df, y_truncate = 15)
+  ann <- Filter(function(l) inherits(l$geom, "GeomCustomAnn"), plt$layers)
+  box <- ann[[1]]$geom_params$grob$children[[1]]
+  expect_lte(grid::convertWidth(box$width, "mm", valueOnly = TRUE), 2)
+})
+
+test_that("manhattan_plot drops only variants without a drawable p-value", {
+  df <- example_gwas[1:100, ]
+  expect_equal(nrow(manhattan_plot(df)$data), 100)
+  df$P[c(3, 7)] <- NA
+  plt <- suppressMessages(suppressWarnings(manhattan_plot(df)))
+  expect_equal(nrow(plt$data), 98)
+})

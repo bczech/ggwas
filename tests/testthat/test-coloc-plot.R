@@ -32,3 +32,24 @@ test_that("coloc_plot aligns panels and rings highlight_snps", {
   expect_length(cp[[1]]$layers, 2)
   expect_length(cp[[2]]$layers, 2)
 })
+
+test_that("coloc_plot panels share the window set by lead_snp and flank", {
+  set.seed(7)
+  g <- data.frame(CHR = 1, BP = seq(1e6, 3e6, by = 2000), SNP = NA, P = runif(1001))
+  g$SNP <- paste0("rs", seq_len(nrow(g)))
+  g$P[501] <- 1e-30
+  plt <- coloc_plot(g, g, lead_snp = "rs501", flank = 2e5)
+  x_top <- ggplot2::ggplot_build(plt[[1]])$layout$panel_params[[1]]$x.range
+  x_bottom <- ggplot2::ggplot_build(plt[[2]])$layout$panel_params[[1]]$x.range
+  expect_equal(x_top, x_bottom)
+  expect_lt(diff(x_top), 0.5)
+})
+
+test_that("coloc_plot top panel keeps its x labels hidden under a theme added with &", {
+  g <- data.frame(CHR = 1, BP = seq(1e6, 2e6, by = 5000), P = runif(201))
+  g$SNP <- paste0("rs", seq_len(nrow(g)))
+  plt <- coloc_plot(g, g, region = "1:1000000-2000000") & theme_nature()
+  gt <- ggplot2::ggplotGrob(plt[[1]])
+  axis <- gt$grobs[[which(gt$layout$name == "axis-b")]]$children$axis
+  expect_false(any(vapply(axis$grobs, inherits, logical(1), what = "titleGrob")))
+})

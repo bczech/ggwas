@@ -68,3 +68,14 @@ test_that("locus_plot spans the region, as the gene track does", {
   x_range <- function(p) ggplot2::ggplot_build(p)$layout$panel_params[[1]]$x.range
   expect_equal(x_range(lp[[1]]), x_range(lp[[2]]))
 })
+
+test_that("locus_plot draws variants without an r2 in grey", {
+  df <- data.frame(CHR = 1L, BP = c(1e5, 2e5, 3e5), P = c(1e-8, 1e-3, 0.5),
+                   SNP = c("rsA", "rsB", "rsC"))
+  plt <- locus_plot(df, region = "chr1:1-400000", ld = c(rsA = 1, rsB = 0.1))
+  expect_equal(as.character(plt$data$LD_BIN[plt$data$SNP == "rsC"]), "no r2")
+  expect_equal(as.character(plt$data$LD_BIN[plt$data$SNP == "rsB"]), "0-0.2")
+  expect_equal(plt$data$SNP[1], "rsC")
+  full <- locus_plot(df, region = "chr1:1-400000", ld = c(rsA = 1, rsB = 0.1, rsC = 0))
+  expect_false("no r2" %in% levels(full$data$LD_BIN))
+})

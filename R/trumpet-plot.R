@@ -92,7 +92,8 @@ trumpet_plot <- function(data,
                      "significant", "nonsignificant")
 
   z_alpha <- stats::qnorm(1 - sig_level / 2)
-  f_grid <- seq(min(data$MAF), 0.5, length.out = 200)
+  # evenly spaced on the log10 x-axis, so the curves stay smooth at low MAF
+  f_grid <- 10^seq(log10(min(data$MAF)), log10(0.5), length.out = 200)
   curves <- do.call(rbind, lapply(power, function(pw) {
     ncp <- (z_alpha + stats::qnorm(pw))^2
     data.frame(

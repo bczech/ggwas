@@ -30,6 +30,28 @@ test_that("gene_track matches seqlevels with or without the chr prefix", {
   expect_equal(track_genes(p), c("GeneA", "GeneB", "GeneC"))
 })
 
+test_that("gene_track places the gene labels the same way on every draw", {
+  skip_if_not(capabilities("png"))
+  starts <- seq(1e6, 1.29e6, by = 1e4)
+  genes <- GenomicRanges::GRanges(sprintf("chr1:%d-%d:+", starts, starts + 2e4),
+    gene_name = sprintf("GENE%02d", seq_along(starts)))
+  p <- gene_track(genes, "chr1:990000-1320000")
+  draw <- function() {
+    f <- tempfile(fileext = ".png")
+    grDevices::png(f, width = 600, height = 200)
+    print(p)
+    grDevices::dev.off()
+    unname(tools::md5sum(f))
+  }
+  expect_identical(draw(), draw())
+})
+
+test_that("gene_track labels move only to avoid other labels", {
+  p <- gene_track(make_genes(), region = "chr1:1-10000000")
+  layer <- Filter(function(l) inherits(l$geom, "GeomTextRepel"), p$layers)[[1]]
+  expect_true(is.na(layer$aes_params$point.size))
+})
+
 test_that("gene_track handles an empty region", {
   p <- gene_track(make_genes(), "chr3:1-10000000")
   expect_s3_class(p, "gg")
@@ -86,4 +108,10 @@ test_that("gene_track takes gene symbols from an EnsDb", {
   edb <- EnsDb.Hsapiens.v86::EnsDb.Hsapiens.v86
   p <- gene_track(edb, "chr17:7660000-7690000")
   expect_true("TP53" %in% track_genes(p))
+})
+
+test_that("gene_track shows no y breaks after a complete theme is added", {
+  p <- gene_track(make_genes(), region = "chr1:1-10000000") + ggplot2::theme_grey()
+  breaks <- ggplot2::ggplot_build(p)$layout$panel_params[[1]]$y$breaks
+  expect_true(all(is.na(breaks)))
 })

@@ -46,3 +46,9 @@ test_that("cattle Manhattan colours all chromosomes", {
   pts <- ggplot2::ggplot_build(g)$data[[1]]
   expect_false(any(is.na(pts$colour)))
 })
+
+test_that("theme_gwas reuses its theme only for the same arguments", {
+  expect_identical(theme_gwas(), theme_gwas())
+  expect_equal(theme_gwas()$axis.text.x$size, 11 * 0.6)
+  expect_equal(theme_gwas(base_size = 9)$axis.text.x$size, 9 * 0.6)
+})

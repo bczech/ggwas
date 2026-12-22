@@ -30,7 +30,8 @@ gwas_summary(
 \item{panels}{Character vector of panels to include. Options:
 "manhattan", "qq", "top_hits", "density", "stats".}
 
-\item{n_top}{Number of top hits to display in the table.}
+\item{n_top}{Number of top hits to display in the table, one per locus
+(the lowest p-value within 1 Mb, as in \code{\link[=top_hits]{top_hits()}}).}
 
 \item{genome_wide}{Genome-wide significance threshold.}
 

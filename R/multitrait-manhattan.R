@@ -105,7 +105,9 @@ multitrait_manhattan <- function(...,
     })
   }
 
-  combined <- do.call(rbind, all_data)
+  # traits can carry different optional columns (BETA, AF, ...)
+  cols <- Reduce(intersect, lapply(all_data, names))
+  combined <- do.call(rbind, lapply(all_data, `[`, cols))
   combined <- add_cumulative_bp(combined)
   chr_info <- attr(combined, "chr_info")
   combined$trait <- factor(combined$trait, levels = trait_names)
@@ -113,7 +115,9 @@ multitrait_manhattan <- function(...,
   plt <- ggplot(combined, aes(x = .data$BP_CUM, y = .data$LOG10P,
                                color = .data$trait, shape = .data$trait)) +
     geom_point(size = point_size, alpha = alpha) +
-    scale_color_manual(values = colors, name = "Trait") +
+    # legend keys at the tiny Manhattan point size are hard to see
+    scale_color_manual(values = colors, name = "Trait",
+      guide = guide_legend(override.aes = list(size = 3, alpha = 1))) +
     ggplot2::scale_shape_manual(values = shapes, name = "Trait") +
     scale_x_continuous(
       breaks = chr_info$center,

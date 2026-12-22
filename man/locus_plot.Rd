@@ -39,7 +39,8 @@ or a string such as \code{"chr1:1000000-20000000"}. Not needed when
 \item{flank}{Flank size in bp around the lead SNP (default 500kb).}
 
 \item{ld}{Named numeric vector of LD (r2) values with the lead SNP.
-Names are SNP IDs, values are r2.}
+Names are SNP IDs, values are r2. Variants missing from \code{ld} are drawn
+in grey.}
 
 \item{ld_colors}{Colors for LD bins (5 levels).}
 

@@ -11,7 +11,8 @@
 #' @param lead_snp SNP ID to center the region around.
 #' @param flank Flank size in bp around the lead SNP (default 500kb).
 #' @param ld Named numeric vector of LD (r2) values with the lead SNP.
-#'   Names are SNP IDs, values are r2.
+#'   Names are SNP IDs, values are r2. Variants missing from `ld` are drawn
+#'   in grey.
 #' @param ld_colors Colors for LD bins (5 levels).
 #' @param ld_breaks Breaks for LD color bins.
 #' @param genes Optional gene models drawn as a track under the plot: a
@@ -80,13 +81,19 @@ locus_plot <- function(data,
 
   if (!is.null(ld) && "SNP" %in% names(region)) {
     region$LD <- unname(ld[as.character(region$SNP)])
-    region$LD[is.na(region$LD)] <- 0
-    region$LD_BIN <- cut(region$LD, breaks = ld_breaks, include.lowest = TRUE,
-                         labels = c("0-0.2", "0.2-0.4", "0.4-0.6",
-                                    "0.6-0.8", "0.8-1.0"))
-    ld_color_map <- stats::setNames(ld_colors,
-                                    c("0-0.2", "0.2-0.4", "0.4-0.6",
-                                      "0.6-0.8", "0.8-1.0"))
+    ld_levels <- c("0-0.2", "0.2-0.4", "0.4-0.6", "0.6-0.8", "0.8-1.0")
+    ld_bin <- as.character(cut(region$LD, breaks = ld_breaks,
+                               include.lowest = TRUE, labels = ld_levels))
+    ld_color_map <- stats::setNames(ld_colors, ld_levels)
+    # variants without an r2 are grey, not counted as low LD
+    if (anyNA(region$LD)) {
+      ld_bin[is.na(region$LD)] <- "no r2"
+      ld_levels <- c(ld_levels, "no r2")
+      ld_color_map <- c(ld_color_map, "no r2" = "grey75")
+    }
+    region$LD_BIN <- factor(ld_bin, levels = ld_levels)
+    # grey points first, so variants with an r2 are drawn on top
+    region <- region[order(!is.na(region$LD)), , drop = FALSE]
 
     plt <- ggplot(region, aes(x = .data$BP / 1e6, y = .data$LOG10P,
                                color = .data$LD_BIN)) +
