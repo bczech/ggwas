@@ -17,8 +17,12 @@
 #' @param label_snps Character vector of SNP IDs to label.
 #' @param label_top_n Label the top N most significant SNPs.
 #' @param label_column Column to use for label text.
-#' @param downsample Enable smart downsampling for large datasets.
-#' @param downsample_n Target number of points after downsampling.
+#' @param downsample Thin points that would overlap. The panel is split into
+#'   a grid of 2,000 by 1,000 cells and one point, the most significant, is
+#'   drawn per cell; highlighted and labeled SNPs are always drawn. A cell is
+#'   much smaller than a point, so with opaque points the plot looks the
+#'   same; with `alpha` below 1 dense areas can look slightly lighter.
+#' @param downsample_n Thin only when there are more than this many points.
 #' @param chromosomes Subset of chromosomes to plot (integer vector).
 #' @param chr_labels Custom chromosome labels. Options: NULL (all labels),
 #'   `"odd"` (only odd-numbered chromosomes labeled), or a character
@@ -176,12 +180,6 @@ manhattan_plot <- function(data,
     data <- data[data$CHR %in% chromosomes, , drop = FALSE]
   }
 
-  if (downsample && nrow(data) > downsample_n) {
-    cli_inform("Downsampling from {format(nrow(data), big.mark = ',')} to ~{format(downsample_n, big.mark = ',')} points.")
-    data <- smart_downsample(data, target_n = downsample_n,
-                             keep_snps = c(highlight_snps, label_snps))
-  }
-
   use_beta_min <- identical(y_metric, "beta_min")
 
   if (use_beta_min) {
@@ -197,6 +195,26 @@ manhattan_plot <- function(data,
   } else {
     data$LOG10P <- .neglog10p(data)
     y_label <- expression(-log[10](italic(p)))
+  }
+
+  if (downsample && nrow(data) > downsample_n) {
+    keep <- rep(FALSE, nrow(data))
+    if ("SNP" %in% names(data)) {
+      keep <- data$SNP %in% c(highlight_snps, label_snps)
+    }
+    if (!is.null(label_top_n)) {
+      keep[utils::head(.order_by_p(data), label_top_n)] <- TRUE
+    }
+    y_plot <- data$LOG10P
+    y_lim <- NULL
+    if (!is.null(y_truncate)) {
+      y_plot <- .truncate_y(data$LOG10P, y_truncate)
+    } else if (!is.null(y_limit)) {
+      y_lim <- c(0, y_limit)
+    }
+    n_all <- nrow(data)
+    data <- smart_downsample(data, y = y_plot, keep = keep, y_lim = y_lim)
+    cli_inform("Drawing {format(nrow(data), big.mark = ',')} of {format(n_all, big.mark = ',')} points; the rest overlap drawn points.")
   }
 
   data <- add_cumulative_bp(data, chr_max = chr_max)
@@ -305,20 +323,8 @@ manhattan_plot <- function(data,
     top_height <- break_from * 0.25
     gap <- top_height * 0.15
 
-    data_below <- data[data$LOG10P <= break_from, , drop = FALSE]
-    above_cond <- if (resume_at > break_from) {
-      data$LOG10P >= resume_at
-    } else {
-      data$LOG10P > break_from
-    }
-    data_above <- data[above_cond, , drop = FALSE]
-    data_below$LOG10P_plot <- data_below$LOG10P
-    if (nrow(data_above) > 0) {
-      above_range <- max(max_val - resume_at, 1)
-      data_above$LOG10P_plot <- break_from + gap +
-        (data_above$LOG10P - resume_at) / above_range * (top_height - gap)
-    }
-    data <- rbind(data_below, data_above)
+    data$LOG10P_plot <- .truncate_y(data$LOG10P, y_truncate, max_val)
+    data <- data[!is.na(data$LOG10P_plot), , drop = FALSE]
 
     y_top <- break_from + top_height * 1.15
 
@@ -363,14 +369,8 @@ manhattan_plot <- function(data,
     }
 
     if (!is.null(label_data) && nrow(label_data) > 0 && label_column %in% names(label_data)) {
-      label_data <- label_data[label_data$LOG10P <= break_from |
-                               label_data$LOG10P >= resume_at, , drop = FALSE]
-      label_data$LOG10P_plot <- ifelse(
-        label_data$LOG10P <= break_from,
-        label_data$LOG10P,
-        break_from + gap + (label_data$LOG10P - resume_at) /
-          above_range * (top_height - gap)
-      )
+      label_data$LOG10P_plot <- .truncate_y(label_data$LOG10P, y_truncate, max_val)
+      label_data <- label_data[!is.na(label_data$LOG10P_plot), , drop = FALSE]
       label_data <- label_data[!duplicated(label_data[[label_column]]), , drop = FALSE]
       plt <- plt + .snp_repel(
         aes(x = .data$BP_CUM, y = .data$LOG10P_plot, label = .data[[label_column]]),
@@ -417,4 +417,24 @@ manhattan_plot <- function(data,
   }
 
   plt
+}
+
+#' Plot position of -log10(p) values on a broken y-axis (see `y_truncate`)
+#'
+#' Values up to the break keep their scale, values from the resume point up
+#' are compressed into the band above the break, and values in the cut-out
+#' range become NA.
+#' @noRd
+.truncate_y <- function(y, y_truncate, max_val = max(y, na.rm = TRUE)) {
+  break_from <- y_truncate[1]
+  resume_at <- y_truncate[length(y_truncate)]
+  top_height <- break_from * 0.25
+  gap <- top_height * 0.15
+  above_range <- max(max_val - resume_at, 1)
+  below <- which(y <= break_from)
+  above <- if (resume_at > break_from) which(y >= resume_at) else which(y > break_from)
+  out <- rep(NA_real_, length(y))
+  out[below] <- y[below]
+  out[above] <- break_from + gap + (y[above] - resume_at) / above_range * (top_height - gap)
+  out
 }

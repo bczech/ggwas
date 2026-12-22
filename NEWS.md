@@ -38,6 +38,19 @@
   and `manhattan_plot()` copies rows only when it drops some. The plots
   themselves are unchanged.
 
+# ggwas 0.99.16
+
+* Downsampling no longer drops the background. It used to keep every
+  variant with p < 0.001 and fill the rest of `downsample_n` with others, so
+  when more than `downsample_n` variants had p < 0.001 (e.g. 260,000 in the
+  GIANT height GWAS) no other variant was drawn. Points are now thinned on a
+  2,000 by 1,000 grid in plot coordinates, one per cell, so only points
+  hidden under drawn ones are skipped. The grid follows `y_truncate`,
+  `y_limit` and `y_metric = "beta_min"`. The top `label_top_n` SNPs and, in
+  `multitrait_manhattan()`, variants significant in two or more traits are
+  always kept. `qq_plot()` thins the same way instead of sampling at random.
+* `withr` is no longer a dependency.
+
 # ggwas 0.99.15
 
 * `top_hits()` takes cytobands from a new `cytobands` argument (a `GRanges`

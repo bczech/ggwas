@@ -100,7 +100,7 @@ test_that("downsampling keeps variants below the double range", {
                    LOG10P = -log10(runif(n)))
   df$LOG10P[1] <- 400
   gd <- as_gwas_data(df, p = "LOG10P", log_p = TRUE)
-  ds <- smart_downsample(gd, target_n = 500)
+  ds <- smart_downsample(gd, grid = c(20, 10))
   expect_true(400 %in% ds$LOG10P)
 })
 

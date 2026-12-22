@@ -26,8 +26,10 @@
 #' @param suggestive Suggestive significance threshold.
 #' @param label_top_n Label top N annotated significant SNPs.
 #' @param label_column Column to use for labels.
-#' @param downsample Enable smart downsampling.
-#' @param downsample_n Target number of background points.
+#' @param downsample Thin overlapping background points (see
+#'   [manhattan_plot()]); annotated variants are always drawn.
+#' @param downsample_n Thin only when there are more than this many
+#'   background points.
 #' @param title Plot title.
 #' @param palette Color palette for annotations (from [gwas_palette()]).
 #' @return A ggplot object.
@@ -83,9 +85,7 @@ enrichment_manhattan <- function(data,
   bg_idx <- which(is.na(data$annotation))
 
   if (downsample && length(bg_idx) > downsample_n) {
-    bg_data <- data[bg_idx, , drop = FALSE]
-    bg_data <- smart_downsample(bg_data, target_n = downsample_n)
-    plot_data <- rbind(bg_data, data[annotated_idx, , drop = FALSE])
+    plot_data <- smart_downsample(data, keep = annotated_idx)
   } else {
     plot_data <- data
   }

@@ -64,9 +64,10 @@ palette name from \code{\link[=gwas_palette]{gwas_palette()}}.}
 
 \item{ring_labels}{For multi-ring: labels for each ring.}
 
-\item{downsample}{Enable smart downsampling.}
+\item{downsample}{Thin overlapping points (see \code{\link[=manhattan_plot]{manhattan_plot()}});
+highlighted and labeled SNPs are always drawn.}
 
-\item{downsample_n}{Target points after downsampling.}
+\item{downsample_n}{Thin only when a ring has more than this many points.}
 
 \item{title}{Plot title.}
 }

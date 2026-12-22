@@ -10,8 +10,9 @@ abstract: >
   visualizing genome-wide association study results. It covers a range
   of GWAS plots, from standard Manhattan and QQ plots to novel
   visualizations like genome-wide heatmaps, enrichment overlays, and
-  multi-trait comparisons. All functions return ggplot objects, making them
-  fully composable with the tidyverse graphics ecosystem. This vignette
+  multi-trait comparisons. Plots are ggplot objects, or patchwork
+  compositions for multi-panel views, so they combine with other ggplot2
+  graphics. This vignette
   demonstrates the main functionality with worked examples.
 output:
   BiocStyle::html_document:
@@ -52,13 +53,16 @@ multi-panel figures.
    found in other GWAS plotting packages.
 2. **Publication-ready defaults**: sensible colors, proper axis formatting,
    and built-in journal themes so plots look good without tweaking.
-3. **Performance at scale**: smart downsampling handles 10M+ variant datasets
-   without manual intervention.
+3. **Performance at scale**: points hidden under others are skipped, so
+   10M+ variant datasets plot quickly and look the same.
 
 The package reads output from PLINK, REGENIE, GCTA, GEMMA, and any generic
-tab-separated file. All plot functions return standard ggplot objects, so
-you can add layers, override themes, or combine panels with `patchwork`
-exactly as you would with any other ggplot.
+tab-separated file. Plot functions return ggplot objects, so you can add
+layers, override themes, or combine panels with `patchwork` as with any
+other ggplot. The multi-panel views, `gwas_summary()`, `coloc_plot()`,
+`miami_plot()` and `locus_plot()` with a gene track, return patchwork
+compositions; see [Multi-panel figures](#multi-panel-figures) for how to
+theme all of their panels at once.
 
 ## Place in a Bioconductor workflow
 
@@ -97,7 +101,7 @@ the graphics system they build on:
 Miami, locus zoom with LD and gene track, circular, enrichment and
 multi-trait Manhattan plots, PheWAS, colocalization, fine-mapping, genetic
 correlation and architecture plots, SNP density karyograms, and journal
-themes, all returning ggplot objects. Use `r BiocStyle::Biocpkg("Gviz")` or
+themes, returned as ggplot or patchwork objects. Use `r BiocStyle::Biocpkg("Gviz")` or
 `r BiocStyle::Biocpkg("karyoploteR")` when you need many stacked genomic
 data tracks; use `ggwas` when the association results are the main
 subject of the figure.
@@ -381,8 +385,11 @@ intensity reflects the strongest signal in each bin.
 **When to use:** This works well as a supplementary overview figure. It
 shows genome-wide patterns that Manhattan plots can obscure through
 overplotting. Hot spots (bright tiles) across multiple chromosomes suggest
-polygenicity; a single intense cluster points to one major locus. It also
-handles 10M+ variant datasets without downsampling because it pre-aggregates.
+polygenicity; a single intense cluster points to one major locus. Each
+cell shows the smallest p-value in its bin by default; `summary_fun =
+"median"` shows the median and `summary_fun = "count_sig"` the number of
+variants below `threshold`. Only one value per bin is drawn, so the plot
+stays fast for 10M+ variants.
 
 ```{r heatmap}
 pvalue_heatmap(example_gwas, bin_size = 10e6, palette = "magma")
@@ -925,23 +932,25 @@ Available presets: `"publication"`, `"presentation"`, `"poster"`,
 # Performance
 
 For large datasets (common in imputed GWAS with 10-40M variants),
-ggwas applies smart downsampling by default. The algorithm preserves all
-significant and near-significant variants while spatially binning the dense
-cloud of non-significant points. The resulting plot is visually
-indistinguishable from plotting all points, but renders in seconds rather
-than minutes:
+ggwas thins overlapping points by default. The panel is split into a grid
+of 2,000 by 1,000 cells, in plot coordinates, and only the most significant
+variant in each cell is drawn; highlighted and labeled SNPs are always drawn.
+A cell is much smaller than a point, so the removed points are the ones
+hidden under drawn points. Isolated points are never removed and no p-value
+cut-off is used, so the background keeps its true density. The grid follows
+the y-axis, including a broken axis from `y_truncate`, and thinning starts
+only above `downsample_n` points (200,000 by default):
 
 ```{r vig-06, eval=FALSE}
-manhattan_plot(large_gwas)                        # auto (target: 200k points)
-manhattan_plot(large_gwas, downsample = FALSE)    # all points (slow)
-manhattan_plot(large_gwas, downsample_n = 500000) # custom target
+manhattan_plot(large_gwas)                        # thins above 200,000 points
+manhattan_plot(large_gwas, downsample = FALSE)    # draws every point (slow)
+manhattan_plot(large_gwas, downsample_n = 500000) # thins above 500,000 points
 ```
 
 # Multi-panel figures
 
-Since every ggwas function returns a standard ggplot object, you can
-compose multi-panel figures using `patchwork` the same way you would with
-any other ggplot:
+Most ggwas functions return a ggplot object, so you can compose
+multi-panel figures with `patchwork` as with any other ggplot:
 
 ```{r patchwork, fig.height=8}
 library(patchwork)
@@ -954,6 +963,15 @@ p3 <- volcano_plot(example_gwas, label_top_n = 5) +
   labs(tag = "C") + theme_nature()
 
 p1 / (p2 | p3) + plot_layout(heights = c(2, 1))
+```
+
+`gwas_summary()`, `coloc_plot()`, `miami_plot()` and `locus_plot()` with a
+gene track already return a patchwork composition. Adding a theme with `+`
+changes only the last panel; `&` applies it to every panel (`gwas_summary()`
+also takes the theme as `theme_fn`):
+
+```{r patchwork-theme, fig.height=7}
+gwas_summary(example_gwas) & theme_nature()
 ```
 
 # Saving figures

@@ -64,7 +64,7 @@ in grey.}
 }
 \value{
 A ggplot object, or a patchwork composition when \code{genes} is
-provided.
+provided (add a theme to both panels with \code{&}).
 }
 \description{
 Create a regional association plot centered on a genomic region or

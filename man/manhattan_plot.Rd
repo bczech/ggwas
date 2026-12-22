@@ -61,9 +61,13 @@ manhattan_plot(
 
 \item{label_column}{Column to use for label text.}
 
-\item{downsample}{Enable smart downsampling for large datasets.}
+\item{downsample}{Thin points that would overlap. The panel is split into
+a grid of 2,000 by 1,000 cells and one point, the most significant, is
+drawn per cell; highlighted and labeled SNPs are always drawn. A cell is
+much smaller than a point, so with opaque points the plot looks the
+same; with \code{alpha} below 1 dense areas can look slightly lighter.}
 
-\item{downsample_n}{Target number of points after downsampling.}
+\item{downsample_n}{Thin only when there are more than this many points.}
 
 \item{chromosomes}{Subset of chromosomes to plot (integer vector).}
 

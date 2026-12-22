@@ -13,10 +13,13 @@
 #' @param top_highlight,bottom_highlight SNP IDs to highlight in each panel.
 #' @param top_label,bottom_label SNP IDs to label in each panel.
 #' @param top_title,bottom_title Y-axis titles for each panel.
-#' @param downsample Enable smart downsampling.
-#' @param downsample_n Target points per panel.
+#' @param downsample Thin overlapping points in each panel (see
+#'   [manhattan_plot()]).
+#' @param downsample_n Thin a panel only when it has more than this many
+#'   points.
 #' @param title Overall plot title.
-#' @return A ggplot object composed via patchwork.
+#' @return A patchwork composition of the two panels; add a theme to both
+#'   with `&`.
 #' @export
 #' @examples
 #' data(example_gwas, package = "ggwas")

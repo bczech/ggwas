@@ -19,7 +19,8 @@
 #' @param highlight_snps SNP IDs to ring in red in both panels.
 #' @param point_size Point size.
 #' @param title Overall title.
-#' @return A patchwork composition of two locus plots.
+#' @return A patchwork composition of two locus plots; add a theme to both
+#'   with `&`.
 #' @export
 #' @examples
 #' data(example_gwas)
