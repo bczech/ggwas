@@ -81,7 +81,7 @@ miami_plot(
 
 ## Value
 
-A ggplot object composed via patchwork.
+A patchwork composition of the two panels; add a theme to both with `&`.
 
 ## Examples
 

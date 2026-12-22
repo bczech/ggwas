@@ -100,7 +100,8 @@ locus_plot(
 
 ## Value
 
-A ggplot object, or a patchwork composition when `genes` is provided.
+A ggplot object, or a patchwork composition when `genes` is provided
+(add a theme to both panels with `&`).
 
 ## Examples
 

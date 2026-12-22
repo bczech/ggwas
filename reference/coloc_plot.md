@@ -86,7 +86,8 @@ coloc_plot(
 
 ## Value
 
-A patchwork composition of two locus plots.
+A patchwork composition of two locus plots; add a theme to both with
+`&`.
 
 ## Examples
 

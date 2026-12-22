@@ -6,9 +6,9 @@ The ggwas package provides a comprehensive, ggplot2-based toolkit for
 visualizing genome-wide association study results. It covers a range of
 GWAS plots, from standard Manhattan and QQ plots to novel visualizations
 like genome-wide heatmaps, enrichment overlays, and multi-trait
-comparisons. All functions return ggplot objects, making them fully
-composable with the tidyverse graphics ecosystem. This vignette
-demonstrates the main functionality with worked examples.
+comparisons. Plots are ggplot objects, or patchwork compositions for
+multi-panel views, so they combine with other ggplot2 graphics. This
+vignette demonstrates the main functionality with worked examples.
 
 ## Introduction
 
@@ -31,9 +31,17 @@ multi-panel figures.
     datasets without manual intervention.
 
 The package reads output from PLINK, REGENIE, GCTA, GEMMA, and any
-generic tab-separated file. All plot functions return standard ggplot
-objects, so you can add layers, override themes, or combine panels with
-`patchwork` exactly as you would with any other ggplot.
+generic tab-separated file. Plot functions return ggplot objects, so you
+can add layers, override themes, or combine panels with `patchwork` as
+with any other ggplot. The multi-panel views,
+[`gwas_summary()`](https://bczech.github.io/ggwas/reference/gwas_summary.md),
+[`coloc_plot()`](https://bczech.github.io/ggwas/reference/coloc_plot.md),
+[`miami_plot()`](https://bczech.github.io/ggwas/reference/miami_plot.md)
+and
+[`locus_plot()`](https://bczech.github.io/ggwas/reference/locus_plot.md)
+with a gene track, return patchwork compositions; see [Multi-panel
+figures](#multi-panel-figures) for how to theme all of their panels at
+once.
 
 ### Place in a Bioconductor workflow
 
@@ -77,7 +85,7 @@ in the graphics system they build on:
 adds Miami, locus zoom with LD and gene track, circular, enrichment and
 multi-trait Manhattan plots, PheWAS, colocalization, fine-mapping,
 genetic correlation and architecture plots, SNP density karyograms, and
-journal themes, all returning ggplot objects. Use
+journal themes, returned as ggplot or patchwork objects. Use
 *[Gviz](https://bioconductor.org/packages/3.24/Gviz)* or
 *[karyoploteR](https://bioconductor.org/packages/3.24/karyoploteR)* when
 you need many stacked genomic data tracks; use `ggwas` when the
@@ -459,8 +467,11 @@ and color intensity reflects the strongest signal in each bin.
 shows genome-wide patterns that Manhattan plots can obscure through
 overplotting. Hot spots (bright tiles) across multiple chromosomes
 suggest polygenicity; a single intense cluster points to one major
-locus. It also handles 10M+ variant datasets without downsampling
-because it pre-aggregates.
+locus. Each cell shows the smallest p-value in its bin by default;
+`summary_fun = "median"` shows the median and
+`summary_fun = "count_sig"` the number of variants below `threshold`.
+Only one value per bin is drawn, so the plot stays fast for 10M+
+variants.
 
 ``` r
 
@@ -1192,9 +1203,8 @@ manhattan_plot(large_gwas, downsample_n = 500000) # custom target
 
 ## Multi-panel figures
 
-Since every ggwas function returns a standard ggplot object, you can
-compose multi-panel figures using `patchwork` the same way you would
-with any other ggplot:
+Most ggwas functions return a ggplot object, so you can compose
+multi-panel figures with `patchwork` as with any other ggplot:
 
 ``` r
 
@@ -1211,6 +1221,23 @@ p1 / (p2 | p3) + plot_layout(heights = c(2, 1))
 ```
 
 ![](ggwas_files/figure-html/patchwork-1.png)
+
+[`gwas_summary()`](https://bczech.github.io/ggwas/reference/gwas_summary.md),
+[`coloc_plot()`](https://bczech.github.io/ggwas/reference/coloc_plot.md),
+[`miami_plot()`](https://bczech.github.io/ggwas/reference/miami_plot.md)
+and
+[`locus_plot()`](https://bczech.github.io/ggwas/reference/locus_plot.md)
+with a gene track already return a patchwork composition. Adding a theme
+with `+` changes only the last panel; `&` applies it to every panel
+([`gwas_summary()`](https://bczech.github.io/ggwas/reference/gwas_summary.md)
+also takes the theme as `theme_fn`):
+
+``` r
+
+gwas_summary(example_gwas) & theme_nature()
+```
+
+![](ggwas_files/figure-html/patchwork-theme-1.png)
 
 ## Saving figures
 
@@ -1288,22 +1315,22 @@ sessionInfo()
 #> [19] yaml_2.3.12                 data.table_1.18.6.1        
 #> [21] knitr_1.52                  S4Arrays_1.12.1            
 #> [23] labeling_0.4.3              bit_4.6.0                  
-#> [25] curl_8.2.0                  DelayedArray_0.38.2        
+#> [25] curl_8.3.0                  DelayedArray_0.38.2        
 #> [27] RColorBrewer_1.1-3          abind_1.4-8                
 #> [29] BiocParallel_1.46.0         withr_3.0.3                
 #> [31] desc_1.4.3                  grid_4.6.2                 
 #> [33] scales_1.4.0                SummarizedExperiment_1.42.0
 #> [35] cli_3.6.6                   rmarkdown_2.32             
-#> [37] crayon_1.5.3                ragg_1.5.2                 
+#> [37] crayon_1.5.3                ragg_1.6.0                 
 #> [39] otel_0.3.0                  httr_1.4.9                 
 #> [41] rjson_0.2.23                DBI_1.4.0                  
 #> [43] cachem_1.1.0                parallel_4.6.2             
-#> [45] BiocManager_1.30.27         XVector_0.52.0             
-#> [47] restfulr_0.0.17             matrixStats_1.5.0          
-#> [49] vctrs_0.7.3                 Matrix_1.7-6               
+#> [45] BiocManager_1.30.28         XVector_0.52.0             
+#> [47] restfulr_0.0.17             matrixStats_1.6.0          
+#> [49] vctrs_0.7.4                 Matrix_1.7-6               
 #> [51] jsonlite_2.0.0              bookdown_0.48              
 #> [53] bit64_4.8.6                 ggrepel_0.9.8              
-#> [55] systemfonts_1.3.5           jquerylib_0.1.4            
+#> [55] systemfonts_1.3.6           jquerylib_0.1.4            
 #> [57] glue_1.8.1                  pkgdown_2.2.1              
 #> [59] codetools_0.2-20            gtable_0.3.6               
 #> [61] BiocIO_1.22.0               UCSC.utils_1.8.0           
@@ -1313,6 +1340,6 @@ sessionInfo()
 #> [69] Rsamtools_2.28.0            cigarillo_1.2.1            
 #> [71] memoise_2.0.1               bslib_0.12.0               
 #> [73] Rcpp_1.1.2                  gridExtra_2.3.1            
-#> [75] SparseArray_1.12.3          xfun_0.63                  
+#> [75] SparseArray_1.12.3          xfun_0.64                  
 #> [77] fs_2.1.0                    MatrixGenerics_1.24.0
 ```

@@ -24,7 +24,8 @@ figures.
 - **Gene annotation** with automatic nearest-gene mapping
 - **Auto-detects** column names from PLINK, REGENIE, GCTA, GEMMA, and
   generic files
-- **Fully composable**: every function returns a ggplot object
+- **Fully composable**: plots are ggplot objects; multi-panel views are
+  patchwork compositions, themed as a whole with `&`
 
 ## Gallery
 
