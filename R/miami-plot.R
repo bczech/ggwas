@@ -16,7 +16,8 @@
 #' @param downsample Enable smart downsampling.
 #' @param downsample_n Target points per panel.
 #' @param title Overall plot title.
-#' @return A ggplot object composed via patchwork.
+#' @return A patchwork composition of the two panels; add a theme to both
+#'   with `&`.
 #' @export
 #' @examples
 #' data(example_gwas, package = "ggwas")

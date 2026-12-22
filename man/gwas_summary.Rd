@@ -49,7 +49,8 @@ gwas_summary(
 \item{layout}{Layout arrangement: "auto", "wide", or "tall".}
 }
 \value{
-A patchwork composition.
+A patchwork composition. Add a theme to every panel with \code{&}
+(or pass it as \code{theme_fn}); \code{+} changes only the last panel.
 }
 \description{
 A multi-panel dashboard combining Manhattan plot, QQ plot, top hits
@@ -60,6 +61,9 @@ data(example_gwas)
 
 # Full summary dashboard
 gwas_summary(example_gwas)
+
+# One theme for all panels
+gwas_summary(example_gwas) & theme_nature()
 
 # Manhattan and QQ only
 gwas_summary(example_gwas, panels = c("manhattan", "qq"))

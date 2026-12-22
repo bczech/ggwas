@@ -51,7 +51,8 @@ miami_plot(
 \item{title}{Overall plot title.}
 }
 \value{
-A ggplot object composed via patchwork.
+A patchwork composition of the two panels; add a theme to both
+with \code{&}.
 }
 \description{
 Create a Miami plot showing two GWAS results as mirrored Manhattan plots.

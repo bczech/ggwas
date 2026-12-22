@@ -53,7 +53,8 @@ or a string such as \code{"chr1:1000000-30000000"}. Not needed when
 \item{title}{Overall title.}
 }
 \value{
-A patchwork composition of two locus plots.
+A patchwork composition of two locus plots; add a theme to both
+with \code{&}.
 }
 \description{
 Two association signals on a shared genomic coordinate axis. This is the
