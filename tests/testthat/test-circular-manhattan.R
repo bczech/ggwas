@@ -43,3 +43,15 @@ test_that("circular_manhattan rings share chromosome angles", {
   expect_length(angle, 2)
   expect_equal(angle[1], angle[2])
 })
+
+test_that("circular_manhattan thinning keeps the top labelled SNPs", {
+  set.seed(5)
+  n <- 30000
+  df <- data.frame(CHR = rep(1:3, each = n / 3), BP = rep(seq_len(n / 3) * 100, 3),
+                   P = 10^-runif(n, 0, 20), SNP = paste0("rs", seq_len(n)))
+  # neighbours with almost equal p fall into one grid cell
+  df$P[c(10, 11, 20000)] <- c(3e-60, 3.01e-60, 1e-80)
+  plt <- circular_manhattan(df, downsample_n = 1000, label_top_n = 3)
+  expect_lt(nrow(plt$data), n)
+  expect_true(all(c("rs10", "rs11", "rs20000") %in% plt$data$SNP))
+})

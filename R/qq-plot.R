@@ -15,8 +15,10 @@
 #' @param point_color Point color (ignored if group is specified).
 #' @param alpha Point transparency.
 #' @param line_color Color of the identity line.
-#' @param downsample Enable downsampling of dense lower-left region.
-#' @param downsample_n Target number of points.
+#' @param downsample Thin overlapping points: one point is drawn per cell
+#'   of a 2,000 by 1,000 grid, which only removes points hidden under others
+#'   in the dense lower-left region.
+#' @param downsample_n Thin only when there are more than this many points.
 #' @param title Plot title.
 #' @return A ggplot object.
 #' @export
@@ -82,10 +84,7 @@ qq_plot <- function(data,
   qq_df <- data.frame(expected = expected, observed = observed)
 
   if (downsample && nrow(qq_df) > downsample_n) {
-    sig_idx <- which(qq_df$observed > -log10(1e-3))
-    rest_idx <- setdiff(seq_len(nrow(qq_df)), sig_idx)
-    keep <- sort(c(sig_idx, sample(rest_idx, min(downsample_n, length(rest_idx)))))
-    qq_df <- qq_df[keep, , drop = FALSE]
+    qq_df <- qq_df[.grid_thin(qq_df$expected, qq_df$observed), , drop = FALSE]
   }
 
   plt <- ggplot(qq_df, aes(x = .data$expected, y = .data$observed))

@@ -47,9 +47,11 @@ qq_plot(
 
 \item{line_color}{Color of the identity line.}
 
-\item{downsample}{Enable downsampling of dense lower-left region.}
+\item{downsample}{Thin overlapping points: one point is drawn per cell
+of a 2,000 by 1,000 grid, which only removes points hidden under others
+in the dense lower-left region.}
 
-\item{downsample_n}{Target number of points.}
+\item{downsample_n}{Thin only when there are more than this many points.}
 
 \item{title}{Plot title.}
 }

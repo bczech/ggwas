@@ -52,3 +52,21 @@ test_that("multitrait_manhattan with three traits works as expected", {
   plt <- multitrait_manhattan(A = df1, B = df2, C = df3)
   expect_s3_class(plt, "ggplot")
 })
+
+test_that("multitrait_manhattan thinning keeps variants shared between traits", {
+  set.seed(6)
+  n <- 30000
+  df1 <- data.frame(CHR = rep(1:3, each = n / 3), BP = rep(seq_len(n / 3) * 100, 3),
+                    P = 10^-runif(n, 0, 20), SNP = paste0("rs", seq_len(n)))
+  df2 <- df1
+  df2$P <- 10^-runif(n, 0, 3)
+  # rs11 sits next to a stronger rs10 in trait A; only rs11 is significant in B
+  df1$P[c(10, 11, 20000)] <- c(3e-60, 3.01e-60, 1e-80)
+  df2$P[11] <- 1e-12
+  plt <- suppressMessages(multitrait_manhattan(A = df1, B = df2, downsample_n = 1000))
+  expect_lt(nrow(plt$data), 2 * n)
+  a <- plt$data[plt$data$trait == "A", ]
+  expect_true("rs11" %in% a$SNP)
+  shared_layer <- plt$layers[[length(plt$layers)]]$data
+  expect_true("rs11" %in% shared_layer$SNP)
+})
