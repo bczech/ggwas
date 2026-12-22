@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggwas</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.16</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.17</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -29,9 +29,37 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/bczech/ggwas/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/bczech/ggwas/blob/v0.99.17/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.99.17" id="ggwas-09917">ggwas 0.99.17<a class="anchor" aria-label="anchor" href="#ggwas-09917"></a></h2>
+<ul><li>The break mark of <code>y_truncate</code> no longer hides points near the left edge of the panel; its white box now covers only the axis line.</li>
+<li>
+<code><a href="../reference/gene_track.html">gene_track()</a></code> keeps its row numbers hidden when a complete theme is added, e.g. <code>locus_plot(genes = ) &amp; theme_nature()</code>.</li>
+<li>
+<code><a href="../reference/finemapping_plot.html">finemapping_plot()</a></code> has ten default credible-set colours instead of five, so up to ten sets no longer get interpolated, look-alike colours.</li>
+<li>
+<code><a href="../reference/locus_plot.html">locus_plot()</a></code> draws variants missing from <code>ld</code> in grey (“no r2”). They used to get r2 = 0 and the colour of the lowest LD bin.</li>
+<li>
+<code><a href="../reference/multitrait_manhattan.html">multitrait_manhattan()</a></code> accepts traits with different optional columns, e.g. one with allele frequencies and one without. It used to stop.</li>
+<li>
+<code><a href="../reference/trumpet_plot.html">trumpet_plot()</a></code> power curves are smooth at low allele frequencies. They were computed on a linear MAF grid and showed a kink on the log axis.</li>
+<li>
+<code><a href="../reference/genetic_correlation.html">genetic_correlation()</a></code> without the diagonal no longer draws an empty first row and last column, and its x labels stay rotated when a complete theme such as <code><a href="../reference/journal_themes.html">theme_nature()</a></code> is added.</li>
+<li>
+<code><a href="../reference/phewas_plot.html">phewas_plot()</a></code> keeps <code>category_label_angle</code> when a complete theme is added; the category names used to overlap.</li>
+<li>The <code><a href="../reference/effect_compare_plot.html">effect_compare_plot()</a></code> legend lists only the classes that are drawn. An unused “ns” used to appear without a key.</li>
+<li>
+<code><a href="../reference/multitrait_manhattan.html">multitrait_manhattan()</a></code> legend keys are drawn at size 3 instead of the point size, so the trait colours can be told apart.</li>
+<li>The <code><a href="../reference/gwas_summary.html">gwas_summary()</a></code> top-hits table lists one variant per locus (lowest p within 1 Mb), as <code><a href="../reference/top_hits.html">top_hits()</a></code> does. It used to repeat variants of the strongest locus.</li>
+<li>
+<code><a href="../reference/coloc_plot.html">coloc_plot()</a></code> with <code>lead_snp</code> and <code>flank</code> shows the same window in both panels. The top panel used the default 500 kb flank.</li>
+<li>The top panels of <code><a href="../reference/coloc_plot.html">coloc_plot()</a></code> and <code><a href="../reference/miami_plot.html">miami_plot()</a></code> keep their x labels hidden when a complete theme is added with <code>&amp;</code>; they used to repeat the labels of the bottom panel.</li>
+<li>
+<code><a href="../reference/gene_track.html">gene_track()</a></code> keeps each gene name over its gene unless it would overlap another name, and places the names with a fixed seed, so a locus plot looks the same every time it is drawn. Names used to move to a random side and could end up on top of a neighbour.</li>
+<li>Manhattan and other genome-wide plots are built faster: <code><a href="../reference/theme_gwas.html">theme_gwas()</a></code> reuses its theme, chromosome labels are converted once per chromosome, and <code><a href="../reference/manhattan_plot.html">manhattan_plot()</a></code> copies rows only when it drops some. The plots themselves are unchanged.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.99.16" id="ggwas-09916">ggwas 0.99.16<a class="anchor" aria-label="anchor" href="#ggwas-09916"></a></h2>
 <ul><li>Downsampling no longer drops the background. It used to keep every variant with p &lt; 0.001 and fill the rest of <code>downsample_n</code> with others, so when more than <code>downsample_n</code> variants had p &lt; 0.001 (e.g. 260,000 in the GIANT height GWAS) no other variant was drawn. Points are now thinned on a 2,000 by 1,000 grid in plot coordinates, one per cell, so only points hidden under drawn ones are skipped. The grid follows <code>y_truncate</code>, <code>y_limit</code> and <code>y_metric = "beta_min"</code>. The top <code>label_top_n</code> SNPs and, in <code><a href="../reference/multitrait_manhattan.html">multitrait_manhattan()</a></code>, variants significant in two or more traits are always kept. <code><a href="../reference/qq_plot.html">qq_plot()</a></code> thins the same way instead of sampling at random.</li>

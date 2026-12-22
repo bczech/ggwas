@@ -13,7 +13,7 @@ visualizing fine-mapping results in GWAS publications."><meta property="og:image
 
     <a class="navbar-brand me-2" href="../index.html">ggwas</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.16</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.17</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,7 +35,7 @@ visualizing fine-mapping results in GWAS publications."><meta property="og:image
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Fine-mapping credible set plot</h1>
-      <small class="dont-index">Source: <a href="https://github.com/bczech/ggwas/blob/main/R/finemapping-plot.R" class="external-link"><code>R/finemapping-plot.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/bczech/ggwas/blob/v0.99.17/R/finemapping-plot.R" class="external-link"><code>R/finemapping-plot.R</code></a></small>
       <div class="d-none name"><code>finemapping_plot.Rd</code></div>
     </div>
 
@@ -61,7 +61,8 @@ visualizing fine-mapping results in GWAS publications.</p>
 <span>  flank <span class="op">=</span> <span class="fl">5e+05</span>,</span>
 <span>  pip_min_size <span class="op">=</span> <span class="fl">0.3</span>,</span>
 <span>  pip_max_size <span class="op">=</span> <span class="fl">5</span>,</span>
-<span>  set_colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#E64B35"</span>, <span class="st">"#4DBBD5"</span>, <span class="st">"#00A087"</span>, <span class="st">"#3C5488"</span>, <span class="st">"#F39B7F"</span><span class="op">)</span>,</span>
+<span>  set_colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#E64B35"</span>, <span class="st">"#4DBBD5"</span>, <span class="st">"#00A087"</span>, <span class="st">"#3C5488"</span>, <span class="st">"#F39B7F"</span>, <span class="st">"#8491B4"</span>,</span>
+<span>    <span class="st">"#91D1C2"</span>, <span class="st">"#DC0000"</span>, <span class="st">"#7E6148"</span>, <span class="st">"#B09C85"</span><span class="op">)</span>,</span>
 <span>  nonsig_color <span class="op">=</span> <span class="st">"grey70"</span>,</span>
 <span>  show_pip_legend <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  label_pip_above <span class="op">=</span> <span class="fl">0.5</span>,</span>
@@ -114,7 +115,8 @@ or a string such as <code>"chr1:1000000-50000000"</code>. Not needed when
 
 
 <dt id="arg-set-colors">set_colors<a class="anchor" aria-label="anchor" href="#arg-set-colors"></a></dt>
-<dd><p>Colors for credible sets, interpolated when there are
+<dd><p>Colors for credible sets. Ten by default, one per set
+for up to ten sets (SuSiE's default <code>L</code>); interpolated when there are
 more sets than colors.</p></dd>
 
 

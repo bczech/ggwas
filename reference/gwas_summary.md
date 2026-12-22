@@ -42,7 +42,9 @@ gwas_summary(
 
 - n_top:
 
-  Number of top hits to display in the table.
+  Number of top hits to display in the table, one per locus (the lowest
+  p-value within 1 Mb, as in
+  [`top_hits()`](https://bczech.github.io/ggwas/reference/top_hits.md)).
 
 - genome_wide:
 

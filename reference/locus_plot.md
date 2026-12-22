@@ -56,7 +56,7 @@ locus_plot(
 - ld:
 
   Named numeric vector of LD (r2) values with the lead SNP. Names are
-  SNP IDs, values are r2.
+  SNP IDs, values are r2. Variants missing from `ld` are drawn in grey.
 
 - ld_colors:
 
